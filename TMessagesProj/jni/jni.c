@@ -26,10 +26,7 @@ jint JNI_OnLoad(JavaVM *vm, void *reserved) {
 		return -1;
 	}
 
-    if (verifySign(env) != JNI_OK) {
-        return JNI_ERR;
-    }
-
+    // Mahmad Paydar: signature check removed so re-signed builds run
     if (videoOnJNILoad(vm, env) != JNI_TRUE) {
         return -1;
     }
