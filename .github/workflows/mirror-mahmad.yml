@@ -18,7 +18,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
         with:
-          submodules: 'recursive'
+          fetch-depth: 1
       - name: Push independent snapshot
         env:
           MIRROR_TOKEN: ${{ secrets.MAHMAD_REPO_TOKEN }}
@@ -29,7 +29,7 @@ jobs:
           fi
           git config user.name "Mahmad Paydar"
           git config user.email "mahmadpaydar@users.noreply.github.com"
-          git checkout --orphan mahmad-release-snapshot
-          git add -A
-          git commit -m "Mahmad Paydar v13.4.0 (1265)"
-          git push --force "https://x-access-token:${MIRROR_TOKEN}@github.com/az0990998jighfrh-code/MahmadPaydar.git" HEAD:refs/heads/mahmad-paydar
+          TREE=$(git rev-parse 'HEAD^{tree}')
+          NEW_COMMIT=$(printf '%s\n' 'Mahmad Paydar v13.4.0 (1265)' | git commit-tree "$TREE" -F -)
+          echo "Snapshot commit: $NEW_COMMIT"
+          git push --force "https://x-access-token:${MIRROR_TOKEN}@github.com/az0990998jighfrh-code/MahmadPaydar.git" "$NEW_COMMIT:refs/heads/mahmad-paydar"

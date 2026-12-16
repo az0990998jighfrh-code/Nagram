@@ -16,6 +16,7 @@ permissions:
 jobs:
   build:
     name: Gradle Build
+    if: github.repository == 'az0990998jighfrh-code/MahmadPaydar'
     runs-on: ubuntu-latest
     env:
       CCACHE_COMPILERCHECK: "%compiler% -dumpmachine; %compiler% -dumpversion"
