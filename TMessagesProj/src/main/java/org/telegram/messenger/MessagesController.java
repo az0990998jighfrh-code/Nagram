@@ -42,6 +42,7 @@ import android.util.SparseBooleanArray;
 import android.util.SparseIntArray;
 import android.view.Gravity;
 import android.widget.FrameLayout;
+import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -288,6 +289,7 @@ public class MessagesController extends BaseController implements NotificationCe
     private LongSparseArray<SparseArray<MessageObject>> pollsToCheck = new LongSparseArray<>();
     private int pollsToCheckSize;
     private long lastViewsCheckTime;
+    private long lastAntiDeleteToastTime;
     public SparseIntArray premiumFeaturesTypesToPosition = new SparseIntArray();
 
     public SparseIntArray businessFeaturesTypesToPosition = new SparseIntArray();
@@ -953,10 +955,13 @@ public class MessagesController extends BaseController implements NotificationCe
     }
 
     public boolean isPremiumUser(TLRPC.User currentUser) {
+        if (currentUser == null) {
+            return false;
+        }
         if (NekoConfig.localPremium.Bool() && currentUser.id == getUserConfig().getClientUserId()) {
             return true;
         }
-        return currentUser != null && currentUser.premium && !isSupportUser(currentUser);
+        return currentUser.premium && !isSupportUser(currentUser);
     }
 
     public boolean didPressTranscribeButtonEnough() {
@@ -18244,8 +18249,28 @@ public class MessagesController extends BaseController implements NotificationCe
         });
     }
 
+    private void notifyAntiDeleteKept() {
+        if (!NaConfig.INSTANCE.getAntiDeleteToast().Bool()) {
+            return;
+        }
+        long now = SystemClock.elapsedRealtime();
+        if (now - lastAntiDeleteToastTime < 5000) {
+            return;
+        }
+        lastAntiDeleteToastTime = now;
+        AndroidUtilities.runOnUIThread(() -> {
+            try {
+                if (ApplicationLoader.applicationContext != null) {
+                    Toast.makeText(ApplicationLoader.applicationContext, getString(R.string.AntiDeleteToast), Toast.LENGTH_SHORT).show();
+                }
+            } catch (Throwable ignore) {
+            }
+        });
+    }
+
     protected void deleteMessagesByPush(long dialogId, ArrayList<Integer> ids, long channelId) {
         if (NaConfig.INSTANCE.getKeepDeletedMessages().Bool()) {
+            notifyAntiDeleteKept();
             return;
         }
         getMessagesStorage().getStorageQueue().postRunnable(() -> {
@@ -19518,6 +19543,8 @@ public class MessagesController extends BaseController implements NotificationCe
                         deletedMessages.put(0, arrayList);
                     }
                     arrayList.addAll(update.messages);
+                } else {
+                    notifyAntiDeleteKept();
                 }
             } else if (baseUpdate instanceof TL_update.TL_updateDeleteQuickReplyMessages) {
                 TL_update.TL_updateDeleteQuickReplyMessages update = (TL_update.TL_updateDeleteQuickReplyMessages) baseUpdate;
@@ -20050,6 +20077,8 @@ public class MessagesController extends BaseController implements NotificationCe
                         deletedMessages.put(dialogId, arrayList);
                     }
                     arrayList.addAll(update.messages);
+                } else {
+                    notifyAntiDeleteKept();
                 }
             } else if (baseUpdate instanceof TL_update.TL_updateChannel) {
                 if (BuildVars.LOGS_ENABLED) {

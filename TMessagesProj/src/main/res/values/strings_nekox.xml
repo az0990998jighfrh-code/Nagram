@@ -296,4 +296,5 @@
     <string name="SearchRecentFiles">Search Recent Files</string>
     <string name="NoFilesFoundInfo">There are no matches with **%1$s** in current directory.</string>
     <string name="EmojiUseDefault">Use system default emoji</string>
+    <string name="AntiDeleteToast">Deleted message kept by Mahmad Paydar</string>
 </resources>

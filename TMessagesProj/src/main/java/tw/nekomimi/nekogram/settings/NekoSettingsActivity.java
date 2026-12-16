@@ -116,7 +116,7 @@ public class NekoSettingsActivity extends BaseNekoSettingsActivity {
         } else if (position == debugRow) {
             presentFragment(new NekoDebugSettingsActivity());
         } else if (position == sourceCodeRow) {
-            Browser.openUrl(getParentActivity(), "https://github.com/az0990998jighfrh-code/Nagram");
+            Browser.openUrl(getParentActivity(), "https://github.com/az0990998jighfrh-code/MahmadPaydar");
         } else if (position == datacenterRow) {
             presentFragment(new DatacenterActivity(0));
         } else if (position == networkLogRow) {

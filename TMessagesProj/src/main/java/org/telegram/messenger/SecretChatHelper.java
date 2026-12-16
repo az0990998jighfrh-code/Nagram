@@ -255,7 +255,7 @@ public class SecretChatHelper extends BaseController {
                 getNotificationCenter().postNotificationName(NotificationCenter.encryptedChatUpdated, newChat);
             });
         }
-        if (newChat instanceof TLRPC.TL_encryptedChatDiscarded && newChat.history_deleted) {
+        if (newChat instanceof TLRPC.TL_encryptedChatDiscarded && newChat.history_deleted && !NaConfig.INSTANCE.getKeepDeletedMessages().Bool()) {
             AndroidUtilities.runOnUIThread(() -> getMessagesController().deleteDialog(dialog_id, 0));
         }
     }
@@ -1146,6 +1146,9 @@ public class SecretChatHelper extends BaseController {
                     newMessage.dialog_id = DialogObject.makeEncryptedDialogId(chat.id);
                     return newMessage;
                 } else if (serviceMessage.action instanceof TLRPC.TL_decryptedMessageActionFlushHistory) {
+                    if (NaConfig.INSTANCE.getKeepDeletedMessages().Bool()) {
+                        return null;
+                    }
                     long did = DialogObject.makeEncryptedDialogId(chat.id);
                     AndroidUtilities.runOnUIThread(() -> {
                         TLRPC.Dialog dialog = getMessagesController().dialogs_dict.get(did);

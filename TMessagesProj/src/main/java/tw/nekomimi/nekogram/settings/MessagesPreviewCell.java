@@ -125,7 +125,7 @@ public class MessagesPreviewCell extends LinearLayout {
         messages[1] = new MessageObject(account, pollMessage, true, false);
 
         TLRPC.TL_message linkMessage = createMessage(44, date + 240);
-        String url = "https://github.com/az0990998jighfrh-code/Nagram";
+        String url = "https://github.com/az0990998jighfrh-code/MahmadPaydar";
         String appName = LocaleController.getString(R.string.NekoX);
         linkMessage.message = url;
         TLRPC.TL_messageEntityUrl urlEntity = new TLRPC.TL_messageEntityUrl();

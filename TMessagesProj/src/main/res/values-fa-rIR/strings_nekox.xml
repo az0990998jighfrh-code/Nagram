@@ -298,4 +298,5 @@
     <string name="SearchRecentFiles">جستجوی فایل‌های اخیر</string>
     <string name="NoFilesFoundInfo">هیچ موردی با **%1$s** در پوشه فعلی یافت نشد.</string>
     <string name="EmojiUseDefault">استفاده از ایموجی پیش‌فرض سیستم</string>
+    <string name="AntiDeleteToast">پیام حذف‌شده توسط Mahmad Paydar نگه داشته شد</string>
 </resources>

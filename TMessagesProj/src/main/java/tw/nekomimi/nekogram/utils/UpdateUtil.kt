@@ -12,7 +12,7 @@ object UpdateUtil {
 
     const val channelUsername = ""
     const val channelUsernameTips = ""
-    const val wikiUrl = "https://github.com/az0990998jighfrh-code/Nagram"
+    const val wikiUrl = "https://github.com/az0990998jighfrh-code/MahmadPaydar"
 
     @JvmStatic
     fun getChannelUrl(): String {

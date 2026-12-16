@@ -39,6 +39,12 @@ object NaConfig {
             ConfigItem.configTypeBool,
             true
         )
+    val antiDeleteToast =
+        addConfig(
+            "AntiDeleteToast",
+            ConfigItem.configTypeBool,
+            true
+        )
     val disableSecondAddress =
         addConfig(
             "disableSecondAddress",

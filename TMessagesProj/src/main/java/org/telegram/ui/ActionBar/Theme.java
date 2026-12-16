@@ -1691,7 +1691,7 @@ public class Theme {
             if (isDark != UNKNOWN) {
                 return isDark == DARK;
             }
-            if ("Dark Blue".equals(name) || "Night".equals(name) || "AMOLED".equals(name) || "Monet Dark".equals(name) || "Monet AMOLED".equals(name)) {
+            if ("Dark Blue".equals(name) || "Night".equals(name) || "AMOLED".equals(name) || "Mahmad Midnight".equals(name) || "Monet Dark".equals(name) || "Monet AMOLED".equals(name)) {
                 isDark = DARK;
             } else if ("Blue".equals(name) || "Arctic Blue".equals(name) || "Day".equals(name) || "Monet Light".equals(name)) {
                 isDark = LIGHT;
@@ -4038,13 +4038,23 @@ public class Theme {
 
         themeInfo = new ThemeInfo();
         themeInfo.name = "Mahmad Paydar";
-        themeInfo.assetName = "indigo.attheme";
-        themeInfo.previewBackgroundColor = -657931;
-        themeInfo.previewInColor = Color.parseColor("#c0ffffff");
-        themeInfo.previewOutColor = Color.parseColor("#3f51b5");
+        themeInfo.assetName = "mahmadpaydar.attheme";
+        themeInfo.previewBackgroundColor = 0xfff7f4ff;
+        themeInfo.previewInColor = 0xffffffff;
+        themeInfo.previewOutColor = 0xff7c4dff;
         themeInfo.sortIndex = 0;
         themes.add(themeInfo);
         themesDict.put("Mahmad Paydar", themeInfo);
+
+        themeInfo = new ThemeInfo();
+        themeInfo.name = "Mahmad Midnight";
+        themeInfo.assetName = "mahmadmidnight.attheme";
+        themeInfo.previewBackgroundColor = 0xff0f0b1e;
+        themeInfo.previewInColor = 0xff1d1730;
+        themeInfo.previewOutColor = 0xffa23ce6;
+        themeInfo.sortIndex = 3;
+        themes.add(themeInfo);
+        themesDict.put("Mahmad Midnight", themeInfo);
 
         themeInfo = new ThemeInfo();
         themeInfo.name = "Dark Blue";
@@ -4246,8 +4256,22 @@ public class Theme {
         SharedPreferences preferences = MessagesController.getGlobalMainSettings();
         try {
             final ThemeInfo themeDarkBlue = themesDict.get("Night");
+            final boolean freshThemeConfig = !preferences.contains("theme") && !preferences.contains("nighttheme");
+
+            String lastDayTheme = themeConfig.getString("lastDayTheme", null);
+            if ("NekoX".equals(lastDayTheme) || "Nagram".equals(lastDayTheme) || "NextAlone".equals(lastDayTheme)) {
+                themeConfig.edit().putString("lastDayTheme", "Mahmad Paydar").apply();
+            }
+            String lastDarkTheme = themeConfig.getString("lastDarkTheme", null);
+            if ("NekoX".equals(lastDarkTheme) || "Nagram".equals(lastDarkTheme) || "NextAlone".equals(lastDarkTheme)) {
+                themeConfig.edit().putString("lastDarkTheme", "Mahmad Midnight").apply();
+            }
 
             String theme = preferences.getString("theme", null);
+            if ("NekoX".equals(theme) || "Nagram".equals(theme) || "NextAlone".equals(theme)) {
+                theme = "Mahmad Paydar";
+                preferences.edit().putString("theme", theme).apply();
+            }
             if ("Default".equals(theme)) {
                 applyingTheme = themesDict.get("Blue");
                 applyingTheme.currentAccentId = DEFALT_THEME_ACCENT_ID;
@@ -4264,6 +4288,10 @@ public class Theme {
             }
 
             theme = preferences.getString("nighttheme", null);
+            if ("NekoX".equals(theme) || "Nagram".equals(theme) || "NextAlone".equals(theme)) {
+                theme = "Mahmad Midnight";
+                preferences.edit().putString("nighttheme", theme).apply();
+            }
             if ("Default".equals(theme)) {
                 applyingTheme = themesDict.get("Blue");
                 applyingTheme.currentAccentId = DEFALT_THEME_ACCENT_ID;
@@ -4275,6 +4303,19 @@ public class Theme {
                 if (t != null) {
                     currentNightTheme = t;
                 }
+            }
+
+            if (freshThemeConfig) {
+                if (applyingTheme == null) {
+                    applyingTheme = themesDict.get("Mahmad Paydar");
+                }
+                ThemeInfo midnight = themesDict.get("Mahmad Midnight");
+                if (midnight != null && currentNightTheme == themesDict.get("Dark Blue")) {
+                    currentNightTheme = midnight;
+                }
+            }
+            if (applyingTheme != null && !themeConfig.contains("lastDayTheme")) {
+                themeConfig.edit().putString("lastDayTheme", applyingTheme.getKey()).apply();
             }
 
             if (currentNightTheme != null && !themeConfig.contains("lastDarkTheme")) {
@@ -4462,10 +4503,12 @@ public class Theme {
             throw new RuntimeException(e);
         }
         if (applyingTheme == null) {
-            applyingTheme = defaultTheme;
-        } else {
-            currentDayTheme = applyingTheme;
+            applyingTheme = themesDict.get("Mahmad Paydar");
+            if (applyingTheme == null) {
+                applyingTheme = defaultTheme;
+            }
         }
+        currentDayTheme = applyingTheme;
 
         if (preferences.contains("overrideThemeWallpaper") || preferences.contains("selectedBackground2")) {
             boolean override = preferences.getBoolean("overrideThemeWallpaper", false);

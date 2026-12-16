@@ -32,7 +32,7 @@ import xyz.nextalone.nagram.NaConfig;
 public class NekoXConfig {
 
     //  public static String FAQ_URL = "https://telegra.ph/NekoX-FAQ-03-31";
-    public static String FAQ_URL = "https://github.com/az0990998jighfrh-code/Nagram";
+    public static String FAQ_URL = "https://github.com/az0990998jighfrh-code/MahmadPaydar";
     public static long[] officialChats = {};
 
     public static long[] developers = {};
