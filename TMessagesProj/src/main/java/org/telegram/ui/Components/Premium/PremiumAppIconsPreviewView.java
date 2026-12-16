@@ -41,10 +41,12 @@ public class PremiumAppIconsPreviewView extends FrameLayout implements PagerHead
             }
         }
 
-        if (icons.size() < 3) {
-            FileLog.e(new IllegalArgumentException("There should be at least 3 premium icons!"));
-            isEmpty = true;
-            return;
+        if (icons.isEmpty()) {
+            icons.add(LauncherIconController.LauncherIcon.DEFAULT);
+        }
+        int loadedCount = icons.size();
+        for (int i = 0; icons.size() < 3; i++) {
+            icons.add(icons.get(i % loadedCount));
         }
 
         topIcon = newIconView(context, 0);

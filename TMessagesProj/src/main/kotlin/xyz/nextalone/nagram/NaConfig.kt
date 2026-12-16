@@ -16,7 +16,7 @@ import androidx.core.net.toUri
 
 object NaConfig {
     const val TAG =
-        "NextAlone"
+        "MahmadPaydar"
     val preferences: SharedPreferences =
         NkmrConfig.preferences
     val sync =

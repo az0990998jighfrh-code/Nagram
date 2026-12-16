@@ -4,7 +4,7 @@ import java.util.Locale;
 
 public class BackupFileHelper {
 
-    public static final String STICKERS_SUFFIX = ".nagram-stickers.json";
+    public static final String STICKERS_SUFFIX = ".mahmadpaydar-stickers.json";
     public static final String SETTINGS_SUFFIX = ".nagram-settings.json";
 
     // backups exported by NekoX and older Nagram builds

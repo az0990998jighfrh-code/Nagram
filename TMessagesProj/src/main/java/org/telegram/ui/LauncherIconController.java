@@ -15,7 +15,12 @@ import org.telegram.messenger.R;
 
 public class LauncherIconController {
     // Removed icons whose aliases stay in the manifest (showing the default icon) for migration.
-    private static final String[] REMOVED_ICON_KEYS = {"NeonIcon", "PremiumIcon"};
+    private static final String[] REMOVED_ICON_KEYS = {
+            "GoogleIcon", "ColorfulIcon", "NielloIcon", "BlueIcon", "DarkBlueIcon", "BlurBlueIcon",
+            "OutlineIcon", "BlockGoogleIcon", "GlassDefaultIcon", "GlassGoogleIcon", "DarkGreenIcon",
+            "GlassNielloIcon", "GlassBlueIcon", "GlassDarkBlueIcon", "GlassBlurBlueIcon", "BlackIcon",
+            "BlockBlackIcon", "BlockPurpleIcon", "NeonIcon", "PremiumIcon"
+    };
 
     public static void tryFixLauncherIconIfNeeded() {
         if (migrateRemovedIcons()) {

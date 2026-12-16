@@ -38,7 +38,7 @@ idea {
 }
 
 def verName = APP_VERSION_NAME
-def verCode = 1264
+def verCode = 1265
 
 
 def officialVer = APP_VERSION_NAME
@@ -114,7 +114,7 @@ android {
     buildToolsVersion '36.0.0'
     ndkVersion rootProject.ext.ndkVersion // 27.2.12479018
 
-    defaultConfig.applicationId = "xyz.nextalone.nagram"
+    defaultConfig.applicationId = "com.mahmadpaydar.messenger"
 
     sourceSets {
 
@@ -182,14 +182,14 @@ android {
         versionName verName
         versionCode verCode
 
-        def appId = "0"
-        def appHash = ""
+        def appId = System.getenv("TELEGRAM_APP_ID") ?: "0"
+        def appHash = System.getenv("TELEGRAM_APP_HASH") ?: ""
 
         //obtain your own keys at https://core.telegram.org/api/obtaining_api_id
 
         if (properties != null) {
-            appId = properties.getProperty("TELEGRAM_APP_ID") ?: System.getenv("TELEGRAM_APP_ID") ?: appId
-            appHash = properties.getProperty("TELEGRAM_APP_HASH") ?: System.getenv("TELEGRAM_APP_HASH") ?: appHash
+            appId = properties.getProperty("TELEGRAM_APP_ID") ?: appId
+            appHash = properties.getProperty("TELEGRAM_APP_HASH") ?: appHash
         }
 
         buildConfigField "String", "BUILD_VERSION_STRING", "\"" + verName + "\""

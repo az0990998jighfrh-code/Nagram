@@ -251,11 +251,6 @@ private final AbstractConfigCell defaultHlsVideoQualityRow = cellGroup.appendCel
             LocaleController.getString("Snowflakes", R.string.Snowflakes),
             LocaleController.getString("DecorationNone", R.string.DecorationNone),
     }, null));
-    private final AbstractConfigCell notificationIconRow = cellGroup.appendCell(new ConfigCellSelectBox(null, NaConfig.INSTANCE.getNotificationIcon(), new String[]{
-            LocaleController.getString("Official", R.string.Official),
-            LocaleController.getString("Nagram", R.string.NekoX),
-            LocaleController.getString("Nekogram", R.string.Nekogram)
-    }, null));
     private final AbstractConfigCell tabletModeRow = cellGroup.appendCell(new ConfigCellSelectBox(null, NekoConfig.tabletMode, new String[]{
             LocaleController.getString(R.string.TabletModeDefault),
             LocaleController.getString(R.string.TabletModeBig),
@@ -546,8 +541,6 @@ private final AbstractConfigCell defaultHlsVideoQualityRow = cellGroup.appendCel
                 if (actionBarPreviewCell != null) {
                     actionBarPreviewCell.updatePreview();
                 }
-                tooltip.showWithAction(0, UndoView.ACTION_NEED_RESATRT, null, null);
-            } else if (key.equals(NaConfig.INSTANCE.getNotificationIcon().getKey())) {
                 tooltip.showWithAction(0, UndoView.ACTION_NEED_RESATRT, null, null);
             } else if (key.equals(NekoConfig.tabletMode.getKey())) {
                 tooltip.showWithAction(0, UndoView.ACTION_NEED_RESATRT, null, null);

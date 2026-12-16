@@ -36,7 +36,7 @@ public class UnifiedPushService extends PushService {
 
     private static synchronized void acquireWakeLock(PowerManager pm) {
         if (sWakeLock == null) {
-            sWakeLock = pm.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "nagram:wp");
+            sWakeLock = pm.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "mahmadpaydar:wp");
             sWakeLock.setReferenceCounted(true);
         }
         sWakeLock.acquire(30_000);

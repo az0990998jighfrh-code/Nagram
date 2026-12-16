@@ -71,13 +71,23 @@ jobs:
           ALIAS_PASS: ${{ secrets.MP_ALIAS_PASS }}
         run: |
           ./gradlew TMessagesProj:assembleRelease --build-cache --no-configuration-cache
+      - name: Debug Build
+        env:
+          TELEGRAM_APP_ID: ${{ secrets.TELEGRAM_APP_ID }}
+          TELEGRAM_APP_HASH: ${{ secrets.TELEGRAM_APP_HASH }}
+          KEYSTORE_PASS: ${{ secrets.MP_KEYSTORE_PASS }}
+          ALIAS_NAME: ${{ secrets.MP_ALIAS_NAME }}
+          ALIAS_PASS: ${{ secrets.MP_ALIAS_PASS }}
+        run: |
+          ./gradlew TMessagesProj:assembleDebug --build-cache --no-configuration-cache
       - name: Collect APKs
         run: |
-          mkdir -p apk-out
-          find TMessagesProj/build/outputs/apk/release -name '*.apk' -exec cp {} apk-out/ \;
-          ls -la apk-out
+          mkdir -p apk-out/release apk-out/debug
+          find TMessagesProj/build/outputs/apk/release -name '*.apk' -exec cp {} apk-out/release/ \;
+          find TMessagesProj/build/outputs/apk/debug -name '*.apk' -exec cp {} apk-out/debug/ \;
+          ls -la apk-out/release apk-out/debug
       - name: Upload APK
         uses: actions/upload-artifact@v7
         with:
           name: MahmadPaydar-APK
-          path: apk-out/*.apk
+          path: apk-out/**/*.apk

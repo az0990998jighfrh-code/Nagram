@@ -10,22 +10,24 @@ import org.telegram.ui.ActionBar.AlertDialog
 
 object UpdateUtil {
 
-    const val channelUsername = "nagram_channel"
-    const val channelUsernameTips = "NagramTips"
-    const val wikiUrl = "https://na-wiki.xtaolabs.com"
+    const val channelUsername = ""
+    const val channelUsernameTips = ""
+    const val wikiUrl = "https://github.com/az0990998jighfrh-code/Nagram"
 
     @JvmStatic
     fun getChannelUrl(): String {
-        return "https://t.me/$channelUsername"
+        return if (channelUsername.isEmpty()) wikiUrl else "https://t.me/$channelUsername"
     }
 
     @JvmStatic
     fun getTipsUrl(): String {
-        return "https://t.me/$channelUsernameTips"
+        return if (channelUsernameTips.isEmpty()) wikiUrl else "https://t.me/$channelUsernameTips"
     }
 
     @JvmStatic
     fun postCheckFollowChannel(ctx: Context, currentAccount: Int) = UIUtil.runOnIoDispatcher {
+
+        if (channelUsername.isEmpty()) return@runOnIoDispatcher
 
         if (MessagesController.getMainSettings(currentAccount).getBoolean("update_channel_skip", false)) return@runOnIoDispatcher
 
@@ -91,6 +93,8 @@ object UpdateUtil {
 
     @JvmStatic
     fun postCheckFollowTipsChannel(ctx: Context, currentAccount: Int) = UIUtil.runOnIoDispatcher {
+
+        if (channelUsernameTips.isEmpty()) return@runOnIoDispatcher
 
         if (MessagesController.getMainSettings(currentAccount).getBoolean("update_channel_tip_skip", false)) return@runOnIoDispatcher
 

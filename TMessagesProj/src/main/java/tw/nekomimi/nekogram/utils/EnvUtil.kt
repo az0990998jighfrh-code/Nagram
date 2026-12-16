@@ -42,7 +42,7 @@ object EnvUtil {
             }
 
             if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R) {
-                add(Environment.getExternalStoragePublicDirectory("Nagram"))
+                add(Environment.getExternalStoragePublicDirectory("Mahmad Paydar"))
             }
 
         }.map { it.path }.toTypedArray()
@@ -93,7 +93,7 @@ object EnvUtil {
     // A path kept from an old version (e.g. /sdcard/Android/data/...) may exist but reject writes
     // with EACCES, which breaks every file Nagram writes into caches/, including shared files.
     private fun isWritable(dir: File): Boolean {
-        val probe = File(File(dir, "caches"), ".nagram_write_probe")
+        val probe = File(File(dir, "caches"), ".mp_write_probe")
         return try {
             probe.parentFile?.mkdirs()
             FileOutputStream(probe).use { it.write(0) }
