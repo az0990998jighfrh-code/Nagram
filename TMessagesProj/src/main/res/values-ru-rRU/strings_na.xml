@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="N_Config">Настройки N</string>
+    <string name="N_Config">Mahmad Paydar Settings</string>
     <string name="ForceCopy">Принудительное копирование</string>
     <string name="disableSecondAddress">Отключить второй запрос адреса</string>
     <string name="InvertReply">Инвертировать</string>
@@ -73,7 +73,7 @@
     <string name="QuickToggleAnonymousNotice">Если вы владелец группы.</string>
     <string name="RealHideTimeForSticker">Скрыть время для стикеров</string>
     <string name="ResetSettings">Сброс настроек</string>
-    <string name="ResetSettingsAlert">Вы уверены, что хотите сбросить все N-Конфигурации?</string>
+    <string name="ResetSettingsAlert">Вы уверены, что хотите сбросить все Mahmad Paydar Settings?</string>
     <string name="HideTitle">Скрыть заголовок</string>
     <string name="IgnoreFolderCount">Игнорировать количество папок</string>
     <string name="SendWithoutMarkdown">Отправить без разметки</string>
@@ -105,7 +105,7 @@
     <string name="ShowForumAsNormalChat">Показывать форум как обычный чат</string>
     <string name="DecorationNone">Не выбрано</string>
     <string name="ChatDecoration">Оформление чата</string>
-    <string name="NeedChangeNekoSettings">Вам нужно изменить N-Config</string>
+    <string name="NeedChangeNekoSettings">Вам нужно изменить Mahmad Paydar Settings</string>
     <string name="DoNotUnarchiveBySwipe">Не разархивировать смахиванием</string>
     <string name="DoNotShareMyPhoneNumber">Не показывать мой номер телефона </string>
     <string name="DefaultDeleteMenu">Меню удаления по умолчанию</string>

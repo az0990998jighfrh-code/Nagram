@@ -1,1 +1,4 @@
-For changelog, please check messages in the update channel @NekogramX.
+Mahmad Paydar v13.3.1
+- Exclusive Mahmad Paydar branding and app identity
+- New custom app icon, notification icon and splash artwork
+- Improved local preferences and privacy defaults

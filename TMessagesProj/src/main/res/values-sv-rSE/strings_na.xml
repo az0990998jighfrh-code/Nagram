@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="N_Config">N-Konfiguration</string>
+    <string name="N_Config">Mahmad Paydar Settings</string>
     <string name="ForceCopy">Tvinga kopiering</string>
     <string name="disableSecondAddress">Inaktivera andra adressbegäran</string>
     <string name="InvertReply">Invert</string>
@@ -73,7 +73,7 @@
     <string name="QuickToggleAnonymousNotice">Om du är ägare till gruppen</string>
     <string name="RealHideTimeForSticker">Verklig gömtid för klistermärken</string>
     <string name="ResetSettings">Återställ inställningar</string>
-    <string name="ResetSettingsAlert">Är du säker på att du vill återställa alla N-Config?</string>
+    <string name="ResetSettingsAlert">Är du säker på att du vill återställa alla Mahmad Paydar Settings?</string>
     <string name="HideTitle">Dölj titel</string>
     <string name="IgnoreFolderCount">Ignorera antal mappar</string>
     <string name="SendWithoutMarkdown">Skicka utan markdown</string>
@@ -105,7 +105,7 @@
     <string name="ShowForumAsNormalChat">Visa forumet som normal chatt</string>
     <string name="DecorationNone">Ingen</string>
     <string name="ChatDecoration">Chatt dekoration</string>
-    <string name="NeedChangeNekoSettings">Du måste ändra N-Config</string>
+    <string name="NeedChangeNekoSettings">Du måste ändra Mahmad Paydar Settings</string>
     <string name="DoNotUnarchiveBySwipe">Avarkivera inte genom att svepa</string>
     <string name="DoNotShareMyPhoneNumber">Dela inte mitt telefonnummer</string>
     <string name="DefaultDeleteMenu">Standard ta bort meny</string>

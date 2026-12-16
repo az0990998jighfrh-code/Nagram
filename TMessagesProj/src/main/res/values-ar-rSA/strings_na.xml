@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="N_Config">تكوين N-Config</string>
+    <string name="N_Config">Mahmad Paydar Settings</string>
     <string name="ForceCopy">إجبار النسخ</string>
     <string name="disableSecondAddress">تعطيل طلب العنوان الثاني</string>
     <string name="InvertReply">عكس</string>
@@ -22,11 +22,11 @@
     <string name="SendReactions">إرسال ردود الفعل</string>
     <string name="ShowReactions">إظهار ردود الفعل</string>
     <string name="CustomTitle">عنوان مخصص</string>
-    <string name="CustomTitleHint">اتركه فارغاً لاستخدام ناغرام</string>
+    <string name="CustomTitleHint">اتركه فارغاً لاستخدام Mahmad Paydar</string>
     <string name="CodeSyntaxHighlight">تسليط الضوء على بناء الكود</string>
     <string name="CreateMono">إنشاء فضاء أحادي</string>
     <string name="CreateMonoLanguage">لغة الكود</string>
-    <string name="CodeSyntaxHighlightDetails">بفضل المظاهر والنيكوغرام</string>
+    <string name="CodeSyntaxHighlightDetails">بفضل المظاهر و Mahmad Paydar</string>
     <string name="UseSystemUnlock">فتح رمز المرور باستخدام نظام ui</string>
     <string name="CopyPhoto">نسخ الصورة</string>
     <string name="PhotoCopied">تم نسخ الصورة إلى الحافظة</string>
@@ -73,7 +73,7 @@
     <string name="QuickToggleAnonymousNotice">إذا كنت مالك المجموعة</string>
     <string name="RealHideTimeForSticker">وقت الإخفاء الحقيقي للملصقات</string>
     <string name="ResetSettings">إعادة تعيين الإعدادات</string>
-    <string name="ResetSettingsAlert">هل أنت متأكد من أنك تريد إعادة تعيين جميع N-Config؟</string>
+    <string name="ResetSettingsAlert">هل أنت متأكد من أنك تريد إعادة تعيين جميع Mahmad Paydar Settings؟</string>
     <string name="HideTitle">إخفاء العنوان</string>
     <string name="IgnoreFolderCount">تجاهل عدد المجلدات</string>
     <string name="SendWithoutMarkdown">إرسال بدون علامة للأسفل</string>
@@ -105,7 +105,7 @@
     <string name="ShowForumAsNormalChat">إظهار المنتدى كمحادثة عادية</string>
     <string name="DecorationNone">لا</string>
     <string name="ChatDecoration">زخرفة الدردشة</string>
-    <string name="NeedChangeNekoSettings">تحتاج إلى تغيير N-Config</string>
+    <string name="NeedChangeNekoSettings">تحتاج إلى تغيير Mahmad Paydar Settings</string>
     <string name="DoNotUnarchiveBySwipe">لا تقم بإلغاء الأرشيف بالسحب</string>
     <string name="DoNotShareMyPhoneNumber">لا تشارك رقم هاتفي</string>
     <string name="DefaultDeleteMenu">حذف القائمة الافتراضية</string>

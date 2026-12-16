@@ -126,7 +126,7 @@
     <string name="SSPassword">Passwort</string>
     <string name="SSMethod">Verschlüsselungsmethode</string>
     <string name="SSPlugin">Plugin</string>
-    <string name="SSPluginOpts">Plugin-Konfiguration</string>
+    <string name="SSPluginOpts">PlugiMahmad Paydar Settings</string>
     <string name="ProxyInfoSSR">ShadowsocksR-Proxy Einstellungen</string>
     <string name="SSRProtocol">Protokoll</string>
     <string name="SSRProtocolParams">Protokollparameter</string>

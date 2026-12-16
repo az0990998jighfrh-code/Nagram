@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="N_Config">Konfigurace N-</string>
+    <string name="N_Config">Mahmad Paydar Settings</string>
     <string name="ForceCopy">Vynutit kopírování</string>
     <string name="disableSecondAddress">Zakázat žádost o druhou adresu</string>
     <string name="InvertReply">Invert</string>
@@ -73,7 +73,7 @@
     <string name="QuickToggleAnonymousNotice">Pokud jste vlastníkem skupiny</string>
     <string name="RealHideTimeForSticker">Skutečný čas skrytí samolepek</string>
     <string name="ResetSettings">Obnovit nastavení</string>
-    <string name="ResetSettingsAlert">Jste si jisti, že chcete resetovat všechny N-Config?</string>
+    <string name="ResetSettingsAlert">Jste si jisti, že chcete resetovat všechny Mahmad Paydar Settings?</string>
     <string name="HideTitle">Skrýt název</string>
     <string name="IgnoreFolderCount">Ignorovat počet složek</string>
     <string name="SendWithoutMarkdown">Odeslat bez markdown</string>
@@ -105,7 +105,7 @@
     <string name="ShowForumAsNormalChat">Zobrazit fórum jako normální chat</string>
     <string name="DecorationNone">Nic</string>
     <string name="ChatDecoration">Dekorace chatu</string>
-    <string name="NeedChangeNekoSettings">Je třeba změnit nastavení N-</string>
+    <string name="NeedChangeNekoSettings">Je třeba změnit Mahmad Paydar Settings</string>
     <string name="DoNotUnarchiveBySwipe">Neodarchivovat tažením prstu</string>
     <string name="DoNotShareMyPhoneNumber">Nesdílejte mé telefonní číslo</string>
     <string name="DefaultDeleteMenu">Výchozí nabídka odstranění</string>
@@ -316,7 +316,7 @@
     <string name="CustomIpStrategyIPV6">Pouze IPV6</string>
     <string name="CustomIpStrategyAuto">Automaticky</string>
     <string name="CustomDialogsMenu">Vlastní menu dialogů</string>
-    <string name="SidebarSettingsActivity">Nastavení nastavení postranního panelu</string>
+    <string name="SidebarSettingsActivity">Mahmad Paydar Settingsastavení postranního panelu</string>
     <string name="SegHide">Skrýt</string>
     <string name="SegText">Text</string>
     <string name="SegIcon">Ikona</string>

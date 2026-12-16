@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="NekoSettings">N-конфігурації</string>
+    <string name="NekoSettings">Mahmad Paydar Settings</string>
     <string name="IPv6">Підключення через IPv6</string>
     <string name="MessageMenu">Меню повідомлень</string>
     <string name="HidePhone">Сховати мій номер телефону</string>
@@ -28,7 +28,7 @@
     <string name="TransparentStatusBar">Прозорий рядок стану</string>
     <string name="EnableResidentNotification">Показувати сповіщення редактора</string>
     <string name="DisableResidentNotification">Вимкнути сповіщення резидента</string>
-    <string name="NekogramRunning">Некограм працює</string>
+    <string name="NekogramRunning">Mahmad Paydar працює</string>
     <string name="EventType">Набір іконок бічної панелі</string>
     <string name="ChristmasHat">Шапка Санти щодня</string>
     <string name="ActionBarDecoration">Прикраса заголовка</string>
@@ -213,7 +213,7 @@
     <string name="CloudConfigRestoreShort">Відновити</string>
     <string name="CloudConfigSyncing">Синхронізація...</string>
     <string name="CloudConfigAutoSync">Автоматична синхронізація</string>
-    <string name="CloudConfigAutoSyncDesc">Автоматично синхронізувати з хмарою після внесення змін до N-Config.</string>
+    <string name="CloudConfigAutoSyncDesc">Автоматично синхронізувати з хмарою після внесення змін до Mahmad Paydar Settings.</string>
     <string name="CloudConfigSyncFailed">Не вдалося синхронізувати налаштування до хмари.</string>
     <string name="CloudConfigRestoreFailed">Не вдалося відновити настройки з хмари.</string>
     <string name="CopyCallback">Копіювати вхідні дані</string>
@@ -232,7 +232,7 @@
     <string name="PassQRNewPassword">Захистити цей QR-код паролем</string>
     <string name="ConfirmNewPassword">Підтвердити пароль</string>
     <string name="PassQRAbout">Зберігає ваш ключ доступу як зашифрований QR-код. Ви можете відсканувати його, щоб увійти на інший пристрій.</string>
-    <string name="PassQREncryption">Сканувати з Награмом для входу.</string>
+    <string name="PassQREncryption">Сканувати з Mahmad Paydar для входу.</string>
     <string name="InvalidPassQr">Invalid Passkey QR</string>
     <string name="PassQRPasswordTooShort">Пароль має складатися хоча б з 8 символів</string>
     <string name="PassQRPasswordWarning">Попередження про безпеку: цей пароль є єдиним захистом вашого ключа. Слабкий пароль можна зламати офлайн, змішувати вгору і нижні, цифри і символи.</string>

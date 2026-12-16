@@ -1,1 +1,1 @@
-The third-party Telegram android app.
+Fast, secure and customizable Telegram client.

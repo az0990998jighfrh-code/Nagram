@@ -12,11 +12,11 @@ import io.sentry.android.core.SentryAndroid;
 import xyz.nextalone.nagram.NkmrConfig;
 
 public class AnalyticsHelper {
-    public static String DSN = "https://f7a6e4cc5c2b0a3aded76128a06d34e4@o416616.ingest.us.sentry.io/4507780440915968";
+    public static String DSN = "";
     public static boolean loaded = false;
 
     public static void start(Application application) {
-        if (!getSentryStatus(application)) {
+        if (DSN == null || DSN.isEmpty() || !getSentryStatus(application)) {
             return;
         }
         SentryAndroid.init(application, options -> {
@@ -54,6 +54,6 @@ public class AnalyticsHelper {
     }
 
     public static boolean getSentryStatus(Application application) {
-        return NkmrConfig.preferences.getBoolean("SentryAnalytics", true);
+        return DSN != null && !DSN.isEmpty() && NkmrConfig.preferences.getBoolean("SentryAnalytics", false);
     }
 }

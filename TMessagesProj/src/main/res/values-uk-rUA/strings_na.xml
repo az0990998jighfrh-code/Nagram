@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="N_Config">N-конфігурації</string>
+    <string name="N_Config">Mahmad Paydar Settings</string>
     <string name="ForceCopy">Примусова копія</string>
     <string name="disableSecondAddress">Вимкнути другий адресний запит</string>
     <string name="InvertReply">Invert</string>
@@ -22,7 +22,7 @@
     <string name="SendReactions">Надіслати відгуки</string>
     <string name="ShowReactions">Показати реакції</string>
     <string name="CustomTitle">Свій заголовок</string>
-    <string name="CustomTitleHint">Залиште порожнім, щоб використовувати Награм</string>
+    <string name="CustomTitleHint">Залиште порожнім, щоб використовувати Mahmad Paydar</string>
     <string name="CodeSyntaxHighlight">Підсвітка синтаксису коду</string>
     <string name="CreateMono">Створити Monospace</string>
     <string name="CreateMonoLanguage">Кодова мова</string>
@@ -73,7 +73,7 @@
     <string name="QuickToggleAnonymousNotice">Якщо ви власник групи</string>
     <string name="RealHideTimeForSticker">Реальний час приховування для наліпок</string>
     <string name="ResetSettings">Скидання налаштувань</string>
-    <string name="ResetSettingsAlert">Ви дійсно бажаєте скинути всі N-Налаштування?</string>
+    <string name="ResetSettingsAlert">Ви дійсно бажаєте скинути всі Mahmad Paydar Settings?</string>
     <string name="HideTitle">Приховати заголовок</string>
     <string name="IgnoreFolderCount">Ігнорувати кількість папок</string>
     <string name="SendWithoutMarkdown">Відправити без markdown</string>
@@ -105,7 +105,7 @@
     <string name="ShowForumAsNormalChat">Показувати форум як звичайний чат</string>
     <string name="DecorationNone">Без ефекту</string>
     <string name="ChatDecoration">Прикраса Чату</string>
-    <string name="NeedChangeNekoSettings">Необхідно змінити параметри N-Config</string>
+    <string name="NeedChangeNekoSettings">Необхідно змінити параметри Mahmad Paydar Settings</string>
     <string name="DoNotUnarchiveBySwipe">Зробити не архівування свайпом</string>
     <string name="DoNotShareMyPhoneNumber">Не ділитися моїм номером телефону</string>
     <string name="DefaultDeleteMenu">Видалити меню за замовчуванням</string>

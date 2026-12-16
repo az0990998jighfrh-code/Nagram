@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="N_Config">N - 設定</string>
+    <string name="N_Config">Mahmad Paydar Settings</string>
     <string name="ForceCopy">強制複製</string>
     <string name="disableSecondAddress">禁用請求備用伺服器位址</string>
     <string name="InvertReply">反轉</string>
@@ -73,7 +73,7 @@
     <string name="QuickToggleAnonymousNotice">如果你是頻道的持有者則可以使用頻道匿名發言</string>
     <string name="RealHideTimeForSticker">真正的隱藏貼圖傳送時間</string>
     <string name="ResetSettings">重置設定</string>
-    <string name="ResetSettingsAlert">您確定要重置所有 N-設定 嗎？</string>
+    <string name="ResetSettingsAlert">您確定要重置所有 Mahmad Paydar Settings 嗎？</string>
     <string name="HideTitle">隱藏標題和頭像</string>
     <string name="IgnoreFolderCount">忽略資料夾標籤上的未讀計數</string>
     <string name="SendWithoutMarkdown">禁用 Markdown</string>
