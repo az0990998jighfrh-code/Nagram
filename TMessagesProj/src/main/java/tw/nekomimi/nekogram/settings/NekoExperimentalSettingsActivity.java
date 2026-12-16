@@ -97,6 +97,7 @@ public class NekoExperimentalSettingsActivity extends BaseNekoXSettingsActivity 
     private final AbstractConfigCell header2 = cellGroup.appendCell(new ConfigCellHeader(LocaleController.getString("N_Config")));
     private final AbstractConfigCell disableSecondAddressRow = cellGroup.appendCell(new ConfigCellTextCheck(NaConfig.INSTANCE.getDisableSecondAddress()));
     private final AbstractConfigCell forceCopyRow = cellGroup.appendCell(new ConfigCellTextCheck(NaConfig.INSTANCE.getForceCopy()));
+    private final AbstractConfigCell keepDeletedMessagesRow = cellGroup.appendCell(new ConfigCellTextCheck(NaConfig.INSTANCE.getKeepDeletedMessages()));
     private final AbstractConfigCell disableFlagSecureRow = cellGroup.appendCell(new ConfigCellTextCheck(NaConfig.INSTANCE.getDisableFlagSecure()));
     private final AbstractConfigCell audioEnhanceRow = cellGroup.appendCell(new ConfigCellTextCheck(NaConfig.INSTANCE.getNoiseSuppressAndVoiceEnhance()));
     private final AbstractConfigCell showRPCErrorRow = cellGroup.appendCell(new ConfigCellTextCheck(NaConfig.INSTANCE.getShowRPCError()));
@@ -570,6 +571,7 @@ public class NekoExperimentalSettingsActivity extends BaseNekoXSettingsActivity 
             cellGroup.rows.remove(enableStickerPinRow);
 
             cellGroup.rows.remove(forceCopyRow);
+            cellGroup.rows.remove(keepDeletedMessagesRow);
             cellGroup.rows.remove(disableFlagSecureRow);
             cellGroup.rows.remove(hideSponsoredMessageRow);
             cellGroup.rows.remove(ignoreBlockedRow);
@@ -587,6 +589,7 @@ public class NekoExperimentalSettingsActivity extends BaseNekoXSettingsActivity 
             NekoConfig.localPremium.setConfigBool(false);
             NekoConfig.setGhostMode(false);
             NaConfig.INSTANCE.getForceCopy().setConfigBool(false);
+            NaConfig.INSTANCE.getKeepDeletedMessages().setConfigBool(false);
             NaConfig.INSTANCE.getDisableFlagSecure().setConfigBool(false);
             NekoXConfig.disableFlagSecure = false;
             NekoConfig.hideSponsoredMessage.setConfigBool(false);

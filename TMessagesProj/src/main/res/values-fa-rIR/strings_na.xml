@@ -2,6 +2,7 @@
 <resources>
     <string name="N_Config">N-Config</string>
     <string name="ForceCopy">Force Copy</string>
+    <string name="KeepDeletedMessages">نگه‌داشتن پیام‌های حذف‌شده</string>
     <string name="disableSecondAddress">غیرفعال‌سازی درخواست آدرس دوم</string>
     <string name="InvertReply">Invert</string>
     <string name="Great">Great</string>

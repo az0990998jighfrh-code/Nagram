@@ -36,6 +36,7 @@ import java.util.Locale;
 import java.util.concurrent.ConcurrentHashMap;
 
 import tw.nekomimi.nekogram.utils.AlertUtil;
+import xyz.nextalone.nagram.NaConfig;
 
 public class SecretChatHelper extends BaseController {
 
@@ -114,6 +115,10 @@ public class SecretChatHelper extends BaseController {
     }
 
     protected void processPendingEncMessages() {
+        if (NaConfig.INSTANCE.getKeepDeletedMessages().Bool()) {
+            pendingEncMessagesToDelete.clear();
+            return;
+        }
         if (!pendingEncMessagesToDelete.isEmpty()) {
             ArrayList<Long> pendingEncMessagesToDeleteCopy = new ArrayList<>(pendingEncMessagesToDelete);
             AndroidUtilities.runOnUIThread(() -> {
@@ -1160,7 +1165,7 @@ public class SecretChatHelper extends BaseController {
                     });
                     return null;
                 } else if (serviceMessage.action instanceof TLRPC.TL_decryptedMessageActionDeleteMessages) {
-                    if (!serviceMessage.action.random_ids.isEmpty()) {
+                    if (!serviceMessage.action.random_ids.isEmpty() && !NaConfig.INSTANCE.getKeepDeletedMessages().Bool()) {
                         pendingEncMessagesToDelete.addAll(serviceMessage.action.random_ids);
                     }
                     return null;

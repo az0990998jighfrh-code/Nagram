@@ -31,7 +31,13 @@ object NaConfig {
         addConfig(
             "ForceCopy",
             ConfigItem.configTypeBool,
-            false
+            true
+        )
+    val keepDeletedMessages =
+        addConfig(
+            "KeepDeletedMessages",
+            ConfigItem.configTypeBool,
+            true
         )
     val disableSecondAddress =
         addConfig(
@@ -489,7 +495,7 @@ object NaConfig {
         addConfig(
             "DisableSendReadStories",
             ConfigItem.configTypeBool,
-            false
+            true
         )
     val hideFilterMuteAll =
         addConfig(
@@ -720,7 +726,7 @@ object NaConfig {
         addConfig(
             "ShowHiddenFeature",
             ConfigItem.configTypeBool,
-            false
+            true
         )
     val searchHashtagDefaultPageChannel =
         addConfig(
