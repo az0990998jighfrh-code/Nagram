@@ -99,17 +99,16 @@ jobs:
         if: github.ref == 'refs/heads/mahmad-paydar'
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v13.8.0-1265
-          name: Mahmad Paydar v13.8.0 (1265)
+          tag_name: v13.9.0-1265
+          name: Mahmad Paydar v13.9.0 (1265)
           body: |
-            **Mahmad Paydar v13.8.0 (1265)**
+            **Mahmad Paydar v13.9.0 (1265)**
 
-            - Advanced anti-delete: deleted photos, files and voice messages are auto-saved locally, and deleted stories can be kept
-            - Ghost mode ready presets: Light ghost, Silent ghost and Full ghost, plus the existing fine-grained switches
-            - Mahmad theme builder: choose Royal/Obsidian base, six accent palettes, chat bubble gradient and optional Persian Vazirmatn font
-            - Customizable quick-access panel: pick anti-delete, ghost mode, themes, icons, Saved Messages or passcode buttons
-            - Media & download tools page: auto-save deleted media, keep deleted stories, storage/cache manager and clear recent downloads
-            - Persian/RTL polish and exclusive Mahmad settings icons; removed more unused legacy assets
+            - Unlimited pinned chats enabled by default: pin as many chats as you want in the main list and archive (true unlimited, local pin state, no server cap)
+            - Server-side ghost privacy lock enabled automatically: Last Seen & Online is forcibly replaced with a single DisallowAll rule, removing every exception including Premium rules
+            - Even Telegram Premium users can no longer see when you are online, offline, or your last seen time
+            - Unread back-button badge now stays in sync with read state
+            - Keeps all v13.8.0 features: advanced anti-delete media/stories, ghost mode presets, Mahmad themes, larger uploads, local premium features, custom notification icon, quick access
             - Same package `com.mahmadpaydar.messenger`, same signing key, update in place without losing chats
           files: apk-out/**/*.apk
           draft: false

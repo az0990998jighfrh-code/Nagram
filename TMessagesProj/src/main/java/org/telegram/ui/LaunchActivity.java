@@ -272,6 +272,7 @@ import java.util.HashSet;
 import cn.hutool.core.util.StrUtil;
 import kotlin.Unit;
 import kotlin.text.StringsKt;
+import tw.nekomimi.nekogram.helpers.MahmadPrivacyHelper;
 import tw.nekomimi.nekogram.helpers.SettingsHelper;
 import tw.nekomimi.nekogram.helpers.remote.ChatExtraButtonsHelper;
 import tw.nekomimi.nekogram.helpers.remote.EmojiHelper;
@@ -1424,6 +1425,7 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
             .add(NotificationCenter.guardBotDecisionResult);
         // Na: [ExternalStickerCache] add observers
         ExternalStickerCacheHelper.addNotificationObservers(currentAccount);
+        MahmadPrivacyHelper.enforceGhostPrivacy(currentAccount, false);
     }
 
     private boolean isTabletSplitMode() {
@@ -7422,6 +7424,7 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
         MediaController.getInstance().setFeedbackView(feedbackView = actionBarLayout.getView(), true);
         ApplicationLoader.mainInterfacePaused = false;
         MessagesController.getInstance(currentAccount).sortDialogs(null);
+        MahmadPrivacyHelper.enforceGhostPrivacy(currentAccount, false);
         showLanguageAlert(false);
         Utilities.stageQueue.postRunnable(() -> {
             ApplicationLoader.mainInterfacePausedStageQueue = false;

@@ -17858,6 +17858,10 @@ public class MessagesController extends BaseController implements NotificationCe
     }
 
     public void reorderPinnedDialogs(int folderId, ArrayList<TLRPC.InputDialogPeer> order, long taskId) {
+        if (NekoConfig.unlimitedPinnedDialogs.Bool() && taskId > 0) {
+            getMessagesStorage().removePendingTask(taskId);
+            return;
+        }
         TLRPC.TL_messages_reorderPinnedDialogs req = new TLRPC.TL_messages_reorderPinnedDialogs();
         req.folder_id = folderId;
         req.force = true;
@@ -17902,6 +17906,9 @@ public class MessagesController extends BaseController implements NotificationCe
                 }
             }
             getMessagesStorage().setDialogsPinned(dids, pinned);
+            if (NekoConfig.unlimitedPinnedDialogs.Bool()) {
+                return;
+            }
 
             NativeByteBuffer data = null;
             try {
@@ -17961,6 +17968,10 @@ public class MessagesController extends BaseController implements NotificationCe
         }
         getNotificationCenter().postNotificationName(NotificationCenter.dialogsNeedReload);
         if (!DialogObject.isEncryptedDialog(dialogId)) {
+            if (NekoConfig.unlimitedPinnedDialogs.Bool()) {
+                getMessagesStorage().setDialogPinned(dialogId, dialog.pinnedNum);
+                return true;
+            }
             if (taskId != -1) {
                 TLRPC.TL_messages_toggleDialogPin req = new TLRPC.TL_messages_toggleDialogPin();
                 req.pinned = pin;

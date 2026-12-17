@@ -87,7 +87,7 @@ public class NekoConfig {
     public static ConfigItem newYear = addConfig("ChristmasHat", configTypeBool, false);
     public static ConfigItem stickerSize = addConfig("stickerSize", configTypeFloat, 14.0f);
     public static ConfigItem unlimitedFavedStickers = addConfig("UnlimitedFavoredStickers", configTypeBool, true);
-    public static ConfigItem unlimitedPinnedDialogs = addConfig("UnlimitedPinnedDialogs", configTypeBool, true);
+    public static ConfigItem unlimitedPinnedDialogs = addConfig("MahmadUnlimitedPinnedDialogs", configTypeBool, true);
     public static ConfigItem disablePhotoSideAction = addConfig("DisablePhotoViewerSideAction", configTypeBool, false);
     public static ConfigItem openArchiveOnPull = addConfig("OpenArchiveOnPull", configTypeBool, false);
     public static ConfigItem disablePullDownSearch = addConfig("DisablePullDownSearch", configTypeBool, false);
@@ -201,6 +201,8 @@ public class NekoConfig {
 
     // priv branch changes
     public static ConfigItem localPremium = addConfig("localPremium", configTypeBool, true);
+    // Mahmad Paydar exclusive stealth: server-side last seen & online lock (enabled by default)
+    public static ConfigItem ghostPrivacyLock = addConfig("MahmadGhostPrivacyLock", configTypeBool, true);
 
     // Mahmad Paydar exclusive appearance & quick access
     public static ConfigItem quickPanelActions = addConfig("MahmadQuickPanelActions", configTypeString, "antiDelete,ghost,themes,icons");
@@ -405,7 +407,7 @@ public class NekoConfig {
         if (preferences.contains("unlimitedFavedStickers"))
             unlimitedFavedStickers.setConfigBool(preferences.getBoolean("unlimitedFavedStickers", false));
         if (preferences.contains("unlimitedPinnedDialogs"))
-            unlimitedPinnedDialogs.setConfigBool(preferences.getBoolean("unlimitedPinnedDialogs", false));
+            unlimitedPinnedDialogs.setConfigBool(true);
         if (preferences.contains("translationProvider"))
             translationProvider.setConfigInt(preferences.getInt("translationProvider", 1));
         if (preferences.contains("disablePhotoSideAction"))

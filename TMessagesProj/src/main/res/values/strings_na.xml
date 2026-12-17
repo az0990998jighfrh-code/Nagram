@@ -496,10 +496,10 @@
     <string name="MahmadMediaCleared">Recent downloads list cleared</string>
     <string name="MahmadMediaToolsInfo">Auto-save deleted media keeps photos, files and voice messages from deleted messages available locally. Storage &amp; cache opens Telegram&#x2019;s cache manager.</string>
 
-    <string name="GhostPrivacyLock">Hide last seen &amp; online (server)</string>
-    <string name="GhostPrivacyLockValue">For everyone</string>
-    <string name="GhostPrivacyLockAbout">Sets Telegram privacy so nobody can see when you were last online. You can change it later in Telegram Privacy settings.</string>
+    <string name="GhostPrivacyLock">Hide last seen &amp; online from everyone (incl. Premium)</string>
+    <string name="GhostPrivacyLockValue">Automatic for everyone</string>
+    <string name="GhostPrivacyLockAbout">Server-side lock: excludes Telegram Premium and every other user from seeing your last seen and online status. Automatically applied by Mahmad Paydar.</string>
     <string name="GhostPrivacyLockEnable">Enable</string>
-    <string name="GhostPrivacyLockDone">Last seen &amp; online is now hidden from everyone</string>
+    <string name="GhostPrivacyLockDone">Last seen &amp; online are hidden from everyone, including Premium users</string>
     <string name="GhostPrivacyLockFailed">Could not change privacy settings</string>
 </resources>
