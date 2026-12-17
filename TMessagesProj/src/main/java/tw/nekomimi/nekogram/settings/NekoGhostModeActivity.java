@@ -17,6 +17,10 @@ import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
 import org.telegram.messenger.*;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.ActionBar.AlertDialog;
 import org.telegram.ui.ActionBar.Theme;
 import org.telegram.ui.Cells.*;
 
@@ -36,6 +40,7 @@ public class NekoGhostModeActivity extends BaseNekoSettingsActivity {
     private int sendReadStoryPacketsRow;
     private int sendOfflineAfterOnlineRow;
     private int markReadAfterSendRow;
+    private int privacyLockRow;
 
     private int ghostPresetsHeaderRow;
     private int ghostPresetLightRow;
@@ -68,6 +73,7 @@ public class NekoGhostModeActivity extends BaseNekoSettingsActivity {
             sendOfflineAfterOnlineRow = -1;
         }
         markReadAfterSendRow = addRow();
+        privacyLockRow = addRow();
         ghostPresetsHeaderRow = addRow();
         ghostPresetLightRow = addRow();
         ghostPresetSilentRow = addRow();
@@ -155,6 +161,8 @@ public class NekoGhostModeActivity extends BaseNekoSettingsActivity {
             NekoConfig.putBoolean("markReadAfterSend", NekoConfig.markReadAfterSend ^= true);
             ((TextCheckCell) view).setChecked(NekoConfig.markReadAfterSend);
             AyuGhostUtils.setAllowReadPacket(false, -1);
+        } else if (position == privacyLockRow) {
+            showPrivacyLockDialog();
         } else if (position == ghostPresetLightRow) {
             applyGhostPreset(NekoConfig.GHOST_PRESET_LIGHT, R.string.GhostPresetLight);
         } else if (position == ghostPresetSilentRow) {
@@ -173,6 +181,38 @@ public class NekoGhostModeActivity extends BaseNekoSettingsActivity {
         NekoConfig.applyGhostPreset(preset);
         updateGhostViews();
         Toast.makeText(getParentActivity(), LocaleController.getString(R.string.GhostPresetApplied) + ": " + LocaleController.getString(titleRes), Toast.LENGTH_SHORT).show();
+    }
+
+    private void showPrivacyLockDialog() {
+        if (getParentActivity() == null) {
+            return;
+        }
+        AlertDialog.Builder builder = new AlertDialog.Builder(getParentActivity());
+        builder.setTitle(LocaleController.getString(R.string.GhostPrivacyLock));
+        builder.setMessage(LocaleController.getString(R.string.GhostPrivacyLockAbout));
+        builder.setPositiveButton(LocaleController.getString(R.string.GhostPrivacyLockEnable), (dialog, which) -> applyServerPrivacyLock());
+        builder.setNegativeButton(LocaleController.getString(R.string.Cancel), null);
+        builder.show();
+    }
+
+    private void applyServerPrivacyLock() {
+        TL_account.setPrivacy req = new TL_account.setPrivacy();
+        req.key = new TLRPC.TL_inputPrivacyKeyStatusTimestamp();
+        req.rules.add(new TLRPC.TL_inputPrivacyValueDisallowAll());
+        ConnectionsManager.getInstance(currentAccount).sendRequest(req, (response, error) -> AndroidUtilities.runOnUIThread(() -> {
+            if (getParentActivity() == null) {
+                return;
+            }
+            if (error == null && response instanceof TL_account.privacyRules) {
+                TL_account.privacyRules privacyRules = (TL_account.privacyRules) response;
+                MessagesController.getInstance(currentAccount).putUsers(privacyRules.users, false);
+                MessagesController.getInstance(currentAccount).putChats(privacyRules.chats, false);
+                ContactsController.getInstance(currentAccount).setPrivacyRules(privacyRules.rules, ContactsController.PRIVACY_RULES_TYPE_LASTSEEN);
+                Toast.makeText(getParentActivity(), LocaleController.getString(R.string.GhostPrivacyLockDone), Toast.LENGTH_SHORT).show();
+            } else {
+                Toast.makeText(getParentActivity(), LocaleController.getString(R.string.GhostPrivacyLockFailed), Toast.LENGTH_SHORT).show();
+            }
+        }), ConnectionsManager.RequestFlagFailOnServerErrors);
     }
 
     @Override
@@ -227,6 +267,8 @@ public class NekoGhostModeActivity extends BaseNekoSettingsActivity {
                         textSettingsCell.setTextAndValue(LocaleController.getString(R.string.GhostPresetSilent), LocaleController.getString(R.string.GhostPresetSilentValue), divider);
                     } else if (position == ghostPresetFullRow) {
                         textSettingsCell.setTextAndValue(LocaleController.getString(R.string.GhostPresetFull), LocaleController.getString(R.string.GhostPresetFullValue), divider);
+                    } else if (position == privacyLockRow) {
+                        textSettingsCell.setTextAndValue(LocaleController.getString(R.string.GhostPrivacyLock), LocaleController.getString(R.string.GhostPrivacyLockValue), divider);
                     }
                     break;
                 case TYPE_INFO_PRIVACY:
@@ -285,7 +327,7 @@ public class NekoGhostModeActivity extends BaseNekoSettingsActivity {
             if (position == GhostModeTitleRow) {
                 return TYPE_CHECK2;
             }
-            if (position == ghostPresetLightRow || position == ghostPresetSilentRow || position == ghostPresetFullRow) {
+            if (position == ghostPresetLightRow || position == ghostPresetSilentRow || position == ghostPresetFullRow || position == privacyLockRow) {
                 return TYPE_SETTINGS;
             }
             if (position == ghostPresetInfoRow) {

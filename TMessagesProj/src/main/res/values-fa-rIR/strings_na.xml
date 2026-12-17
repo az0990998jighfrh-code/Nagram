@@ -494,4 +494,11 @@
     <string name="MahmadMediaClearRecent">پاک‌کردن لیست دانلودهای اخیر</string>
     <string name="MahmadMediaCleared">لیست دانلودهای اخیر پاک شد</string>
     <string name="MahmadMediaToolsInfo">ذخیره خودکار رسانه حذف‌شده، عکس‌ها، فایل‌ها و ویس پیام‌های حذف‌شده را روی دستگاه نگه می‌دارد. «مدیریت حافظه و کش» بخش کش تلگرام را باز می‌کند.</string>
+
+    <string name="GhostPrivacyLock">مخفی‌کردن آخرین بازدید و آنلاین (سرور)</string>
+    <string name="GhostPrivacyLockValue">برای همه</string>
+    <string name="GhostPrivacyLockAbout">تنظیمات حریم خصوصی تلگرام را طوری تغییر می‌دهد که هیچ‌کس نبیند آخرین بازدید و آنلاین تو چه زمانی بوده است. بعداً از تنظیمات Privacy تلگرام قابل تغییر است.</string>
+    <string name="GhostPrivacyLockEnable">فعال کن</string>
+    <string name="GhostPrivacyLockDone">آخرین بازدید و آنلاین حالا برای همه مخفی است</string>
+    <string name="GhostPrivacyLockFailed">تغییر تنظیمات حریم خصوصی انجام نشد</string>
 </resources>
