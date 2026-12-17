@@ -18249,7 +18249,7 @@ public class MessagesController extends BaseController implements NotificationCe
         });
     }
 
-    private void notifyAntiDeleteKept() {
+    public void notifyAntiDeleteKept() {
         if (!NaConfig.INSTANCE.getAntiDeleteToast().Bool()) {
             return;
         }
@@ -20281,6 +20281,8 @@ public class MessagesController extends BaseController implements NotificationCe
                     if (currentValue == 0 || currentValue < update.available_min_id) {
                         clearHistoryMessages.put(dialogId, update.available_min_id);
                     }
+                } else {
+                    notifyAntiDeleteKept();
                 }
             } else if (baseUpdate instanceof TL_update.TL_updateMessagePoll) {
                 TL_update.TL_updateMessagePoll update = (TL_update.TL_updateMessagePoll) baseUpdate;

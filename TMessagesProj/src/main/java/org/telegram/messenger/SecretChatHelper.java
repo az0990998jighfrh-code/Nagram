@@ -116,6 +116,9 @@ public class SecretChatHelper extends BaseController {
 
     protected void processPendingEncMessages() {
         if (NaConfig.INSTANCE.getKeepDeletedMessages().Bool()) {
+            if (!pendingEncMessagesToDelete.isEmpty()) {
+                getMessagesController().notifyAntiDeleteKept();
+            }
             pendingEncMessagesToDelete.clear();
             return;
         }
@@ -1147,6 +1150,7 @@ public class SecretChatHelper extends BaseController {
                     return newMessage;
                 } else if (serviceMessage.action instanceof TLRPC.TL_decryptedMessageActionFlushHistory) {
                     if (NaConfig.INSTANCE.getKeepDeletedMessages().Bool()) {
+                        getMessagesController().notifyAntiDeleteKept();
                         return null;
                     }
                     long did = DialogObject.makeEncryptedDialogId(chat.id);
@@ -1168,8 +1172,12 @@ public class SecretChatHelper extends BaseController {
                     });
                     return null;
                 } else if (serviceMessage.action instanceof TLRPC.TL_decryptedMessageActionDeleteMessages) {
-                    if (!serviceMessage.action.random_ids.isEmpty() && !NaConfig.INSTANCE.getKeepDeletedMessages().Bool()) {
-                        pendingEncMessagesToDelete.addAll(serviceMessage.action.random_ids);
+                    if (!serviceMessage.action.random_ids.isEmpty()) {
+                        if (NaConfig.INSTANCE.getKeepDeletedMessages().Bool()) {
+                            getMessagesController().notifyAntiDeleteKept();
+                        } else {
+                            pendingEncMessagesToDelete.addAll(serviceMessage.action.random_ids);
+                        }
                     }
                     return null;
                 } else if (serviceMessage.action instanceof TLRPC.TL_decryptedMessageActionReadMessages) {

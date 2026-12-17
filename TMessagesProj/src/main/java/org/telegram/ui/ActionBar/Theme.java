@@ -1691,9 +1691,9 @@ public class Theme {
             if (isDark != UNKNOWN) {
                 return isDark == DARK;
             }
-            if ("Dark Blue".equals(name) || "Night".equals(name) || "AMOLED".equals(name) || "Mahmad Midnight".equals(name) || "Monet Dark".equals(name) || "Monet AMOLED".equals(name)) {
+            if ("Dark Blue".equals(name) || "Night".equals(name) || "AMOLED".equals(name) || "Mahmad Midnight".equals(name) || "Mahmad Nebula".equals(name) || "Monet Dark".equals(name) || "Monet AMOLED".equals(name)) {
                 isDark = DARK;
-            } else if ("Blue".equals(name) || "Arctic Blue".equals(name) || "Day".equals(name) || "Monet Light".equals(name)) {
+            } else if ("Blue".equals(name) || "Arctic Blue".equals(name) || "Day".equals(name) || "Mahmad Paydar".equals(name) || "Mahmad Rose".equals(name) || "Monet Light".equals(name)) {
                 isDark = LIGHT;
             }
             if (isDark == UNKNOWN && pathToFile != null) {
@@ -4047,6 +4047,16 @@ public class Theme {
         themesDict.put("Mahmad Paydar", themeInfo);
 
         themeInfo = new ThemeInfo();
+        themeInfo.name = "Mahmad Rose";
+        themeInfo.assetName = "mahmadrose.attheme";
+        themeInfo.previewBackgroundColor = 0xfffff4f8;
+        themeInfo.previewInColor = 0xffffffff;
+        themeInfo.previewOutColor = 0xffff4d8e;
+        themeInfo.sortIndex = 1;
+        themes.add(themeInfo);
+        themesDict.put("Mahmad Rose", themeInfo);
+
+        themeInfo = new ThemeInfo();
         themeInfo.name = "Mahmad Midnight";
         themeInfo.assetName = "mahmadmidnight.attheme";
         themeInfo.previewBackgroundColor = 0xff0f0b1e;
@@ -4055,6 +4065,16 @@ public class Theme {
         themeInfo.sortIndex = 3;
         themes.add(themeInfo);
         themesDict.put("Mahmad Midnight", themeInfo);
+
+        themeInfo = new ThemeInfo();
+        themeInfo.name = "Mahmad Nebula";
+        themeInfo.assetName = "mahmadnebula.attheme";
+        themeInfo.previewBackgroundColor = 0xff0b191e;
+        themeInfo.previewInColor = 0xff172930;
+        themeInfo.previewOutColor = 0xff5cd4ff;
+        themeInfo.sortIndex = 4;
+        themes.add(themeInfo);
+        themesDict.put("Mahmad Nebula", themeInfo);
 
         themeInfo = new ThemeInfo();
         themeInfo.name = "Dark Blue";
