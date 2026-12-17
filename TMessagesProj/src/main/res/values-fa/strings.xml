@@ -4462,4 +4462,24 @@
   <string name="telegram_passport">پاسپورت تلگرام</string>
   <string name="QuickPinChat">سنجاق سریع چت از منوی چت</string>
   <string name="QuickPinMessage">سنجاق سریع پیام از منوی انتخاب</string>
+  <string name="AppIconMahmadGold">Mahmad Gold</string>
+  <string name="AppIconMahmadRose">Mahmad Rose</string>
+  <string name="AppIconMahmadNebula">Mahmad Nebula</string>
+  <string name="AppIconMahmadBlackGlass">Mahmad Black Glass</string>
+  <string name="MahmadIcons">آیکون‌های Mahmad</string>
+  <string name="MahmadIconsInfo">آیکون دلخواه Mahmad Paydar رو انتخاب کن؛ همون لحظه روی صفحه اصلی عوض می‌شه.</string>
+  <string name="MahmadQuickAccess">دسترسی سریع</string>
+  <string name="MahmadQuickAccessSubtitle">ابزارهای محبوبت، فقط یک لمس فاصله</string>
+  <string name="QuickAntiDelete">ضدحذف</string>
+  <string name="QuickGhost">حالت روح</string>
+  <string name="QuickThemes">تم‌ها</string>
+  <string name="QuickIcons">آیکون‌ها</string>
+  <string name="QuickOn">روشن</string>
+  <string name="QuickOff">خاموش</string>
+  <string name="QuickActive">فعال</string>
+  <string name="QuickInactive">غیرفعال</string>
+  <string name="QuickChange">تغییر</string>
+  <string name="QuickPinAction">سنجاق سریع</string>
+  <string name="MahmadLookRow">آیکون و ظاهر</string>
+  <string name="MahmadLookTitle">آیکون‌های اختصاصی Mahmad</string>
 </resources>

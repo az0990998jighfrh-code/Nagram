@@ -31,6 +31,6 @@ jobs:
           git config user.name "Mahmad Paydar"
           git config user.email "mahmadpaydar@users.noreply.github.com"
           TREE=$(git rev-parse 'HEAD^{tree}')
-          NEW_COMMIT=$(printf '%s\n' 'Mahmad Paydar v13.6.0 (1265)' | git commit-tree "$TREE" -F -)
+          NEW_COMMIT=$(printf '%s\n' 'Mahmad Paydar v13.7.0 (1265)' | git commit-tree "$TREE" -F -)
           echo "Snapshot commit: $NEW_COMMIT"
           git push --force "https://x-access-token:${MIRROR_TOKEN}@github.com/az0990998jighfrh-code/MahmadPaydar.git" "$NEW_COMMIT:refs/heads/mahmad-paydar"

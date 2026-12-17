@@ -14,18 +14,7 @@ import org.telegram.messenger.MessagesController;
 import org.telegram.messenger.R;
 
 public class LauncherIconController {
-    // Removed icons whose aliases stay in the manifest (showing the default icon) for migration.
-    private static final String[] REMOVED_ICON_KEYS = {
-            "GoogleIcon", "ColorfulIcon", "NielloIcon", "BlueIcon", "DarkBlueIcon", "BlurBlueIcon",
-            "OutlineIcon", "BlockGoogleIcon", "GlassDefaultIcon", "GlassGoogleIcon", "DarkGreenIcon",
-            "GlassNielloIcon", "GlassBlueIcon", "GlassDarkBlueIcon", "GlassBlurBlueIcon", "BlackIcon",
-            "BlockBlackIcon", "BlockPurpleIcon", "NeonIcon", "PremiumIcon"
-    };
-
     public static void tryFixLauncherIconIfNeeded() {
-        if (migrateRemovedIcons()) {
-            return;
-        }
         for (LauncherIcon icon : LauncherIcon.values()) {
             if (isEnabled(icon)) {
                 return;
@@ -33,25 +22,6 @@ public class LauncherIconController {
         }
 
         setIcon(LauncherIcon.DEFAULT);
-    }
-
-    private static boolean migrateRemovedIcons() {
-        Context ctx = ApplicationLoader.applicationContext;
-        PackageManager pm = ctx.getPackageManager();
-        boolean migrated = false;
-        for (String key : REMOVED_ICON_KEYS) {
-            ComponentName component = new ComponentName(ctx.getPackageName(), "org.telegram.messenger." + key);
-            if (pm.getComponentEnabledSetting(component) != PackageManager.COMPONENT_ENABLED_STATE_ENABLED) {
-                continue;
-            }
-            if (!migrated) {
-                // Enable the default icon before disabling the old alias so a launcher entry always exists.
-                setIcon(LauncherIcon.DEFAULT);
-                migrated = true;
-            }
-            pm.setComponentEnabledSetting(component, PackageManager.COMPONENT_ENABLED_STATE_DISABLED, PackageManager.DONT_KILL_APP);
-        }
-        return migrated;
     }
 
     public static boolean isEnabled(LauncherIcon icon) {
@@ -117,8 +87,11 @@ public class LauncherIconController {
     }
 
     public enum LauncherIcon {
-        // Mahmad Paydar: single branded icon (legacy Nagram variants removed).
-        DEFAULT("DefaultIcon", R.drawable.mp_icon_bg, R.drawable.mp_icon_fg, R.string.AppIconDefault, Resources.ID_NULL);
+        // Exclusive Mahmad Paydar icon collection.
+        DEFAULT("DefaultIcon", R.drawable.mp_icon_gold_bg, R.drawable.mp_icon_gold_fg, R.string.AppIconMahmadGold, Resources.ID_NULL),
+        ROSE("MahmadRoseIcon", R.drawable.mp_icon_rose_bg, R.drawable.mp_icon_rose_fg, R.string.AppIconMahmadRose, Resources.ID_NULL),
+        NEBULA("MahmadNebulaIcon", R.drawable.mp_icon_nebula_bg, R.drawable.mp_icon_nebula_fg, R.string.AppIconMahmadNebula, Resources.ID_NULL),
+        BLACK_GLASS("MahmadBlackGlassIcon", R.drawable.mp_icon_glass_bg, R.drawable.mp_icon_glass_fg, R.string.AppIconMahmadBlackGlass, Resources.ID_NULL);
 
         public final String key;
         public final int background;

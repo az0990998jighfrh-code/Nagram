@@ -1419,6 +1419,7 @@ public class ChatActivity extends BaseFragment implements
 
     public final static int OPTION_COPY_PHOTO = 150;
     public final static int OPTION_COPY_PHOTO_AS_STICKER = 151;
+    public final static int OPTION_QUICK_PIN = 152;
 
     private boolean isChannelBottomMuteView = false;
     private boolean isChannelBottomDiscussionView = false;
@@ -36168,6 +36169,12 @@ public class ChatActivity extends BaseFragment implements
                 }
                 break;
             }
+            case OPTION_QUICK_PIN: {
+                final int mid = selectedObjectGroup != null && !selectedObjectGroup.messages.isEmpty()
+                        ? selectedObjectGroup.messages.get(0).getId() : selectedObject.getId();
+                pinMessageQuick(mid);
+                break;
+            }
             case OPTION_PIN: {
                 final int mid;
                 if (selectedObjectGroup != null && !selectedObjectGroup.messages.isEmpty()) {
@@ -49288,6 +49295,11 @@ public class ChatActivity extends BaseFragment implements
                     options.add(OPTION_VIEW_IN_TOPIC);
                     icons.add(R.drawable.msg_viewintopic);
                 }
+                if (allowPin && !allowUnpin && NaConfig.INSTANCE.getQuickPinMessage().Bool() && selectedObjectGroup == null && chatMode != MODE_PINNED) {
+                    items.add(LocaleController.getString(R.string.QuickPinAction));
+                    options.add(OPTION_QUICK_PIN);
+                    icons.add(R.drawable.msg_pin);
+                }
                 if (allowUnpin) {
                     items.add(LocaleController.getString(R.string.UnpinMessage));
                     options.add(OPTION_UNPIN);
@@ -49838,6 +49850,11 @@ public class ChatActivity extends BaseFragment implements
                     items.add(LocaleController.getString(R.string.ViewStatistics));
                     options.add(OPTION_STATISTICS);
                     icons.add(R.drawable.msg_stats);
+                }
+                if (allowPin && !allowUnpin && NaConfig.INSTANCE.getQuickPinMessage().Bool() && selectedObjectGroup == null && chatMode != MODE_PINNED) {
+                    items.add(LocaleController.getString(R.string.QuickPinAction));
+                    options.add(OPTION_QUICK_PIN);
+                    icons.add(R.drawable.msg_pin);
                 }
                 if (allowUnpin) {
                     items.add(LocaleController.getString(R.string.UnpinMessage));

@@ -156,7 +156,7 @@ public class IntroActivity extends BaseFragment implements NotificationCenter.No
 
     @Override
     public View createView(Context context) {
-        logoDrawable = context.getResources().getDrawable(R.drawable.nagram_logo).mutate();
+        logoDrawable = context.getResources().getDrawable(R.drawable.mp_logo).mutate();
         logoDrawable.setBounds(0, dp(5), dp(35), dp(40));
         SpannableStringBuilder ssb = new SpannableStringBuilder(LocaleController.getString(R.string.NekoX));
         ssb.setSpan(new ImageSpan(logoDrawable), 0, ssb.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
@@ -674,7 +674,7 @@ public class IntroActivity extends BaseFragment implements NotificationCenter.No
 
         private Bitmap createLogoBitmap(int size) {
             // Full-bleed 108dp icon bitmap with the visible 72dp in the middle.
-            Drawable drawable = ContextCompat.getDrawable(ApplicationLoader.applicationContext, R.mipmap.ic_launcher_nagram_glass_blue_background);
+            Drawable drawable = ContextCompat.getDrawable(ApplicationLoader.applicationContext, R.drawable.mp_logo_badge);
             Bitmap layer = Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888);
             int bleed = size / 4;
             drawable.setBounds(-bleed, -bleed, size + bleed, size + bleed);

@@ -99,17 +99,18 @@ jobs:
         if: github.ref == 'refs/heads/mahmad-paydar'
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v13.6.0-1265
-          name: Mahmad Paydar v13.6.0 (1265)
+          tag_name: v13.7.0-1265
+          name: Mahmad Paydar v13.7.0 (1265)
           body: |
-            **Mahmad Paydar v13.6.0 (1265)**
+            **Mahmad Paydar v13.7.0 (1265)**
 
-            - Quick pin: pin/unpin the current chat right from the chat menu (synced across devices)
-            - Quick pin: pin a message directly from selection menu with undo-friendly bulletin, no extra dialog
-            - New "Quick pin chat" and "Quick pin message" toggles in Nagram settings (enabled by default)
-            - Enabled useful options by default: edited icon, colored admin titles, poll counts before voting, message details, share messages, reminders, Persian calendar
-            - Two themes from v13.5.0 included: Mahmad Rose and Mahmad Nebula
-            - Anti-delete toast for secret chats and channel history clears, plus working phone login fix
+            - Fresh premium look: completely new exclusive Mahmad icons in four styles — Mahmad Gold, Mahmad Rose, Mahmad Nebula, Mahmad Black Glass
+            - New "Icons & look" page for switching your home-screen icon instantly
+            - Redesigned Mahmad settings: quick-access panel with anti-delete, ghost mode, themes and icons, plus colorful section icons and RTL polish
+            - New themes: Mahmad Royal (light) and Mahmad Obsidian (dark)
+            - Removed all Nagram/Neko branding and legacy icon assets; everything is now Mahmad Paydar only
+            - Faster and lighter: removed hundreds of unused legacy icon and resource files
+            - Quick pin message is now available directly in the long-press message menu too
             - Same package `com.mahmadpaydar.messenger`, same signing key, update in place without losing chats
           files: apk-out/**/*.apk
           draft: false

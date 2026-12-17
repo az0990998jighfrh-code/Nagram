@@ -1691,9 +1691,9 @@ public class Theme {
             if (isDark != UNKNOWN) {
                 return isDark == DARK;
             }
-            if ("Dark Blue".equals(name) || "Night".equals(name) || "AMOLED".equals(name) || "Mahmad Midnight".equals(name) || "Mahmad Nebula".equals(name) || "Monet Dark".equals(name) || "Monet AMOLED".equals(name)) {
+            if ("Dark Blue".equals(name) || "Night".equals(name) || "AMOLED".equals(name) || "Mahmad Midnight".equals(name) || "Mahmad Nebula".equals(name) || "Mahmad Obsidian".equals(name) || "Monet Dark".equals(name) || "Monet AMOLED".equals(name)) {
                 isDark = DARK;
-            } else if ("Blue".equals(name) || "Arctic Blue".equals(name) || "Day".equals(name) || "Mahmad Paydar".equals(name) || "Mahmad Rose".equals(name) || "Monet Light".equals(name)) {
+            } else if ("Blue".equals(name) || "Arctic Blue".equals(name) || "Day".equals(name) || "Mahmad Paydar".equals(name) || "Mahmad Rose".equals(name) || "Mahmad Royal".equals(name) || "Monet Light".equals(name)) {
                 isDark = LIGHT;
             }
             if (isDark == UNKNOWN && pathToFile != null) {
@@ -4057,6 +4057,16 @@ public class Theme {
         themesDict.put("Mahmad Rose", themeInfo);
 
         themeInfo = new ThemeInfo();
+        themeInfo.name = "Mahmad Royal";
+        themeInfo.assetName = "mahmadroyal.attheme";
+        themeInfo.previewBackgroundColor = 0xfffffbf4;
+        themeInfo.previewInColor = 0xffffffff;
+        themeInfo.previewOutColor = 0xff1f3a8a;
+        themeInfo.sortIndex = 2;
+        themes.add(themeInfo);
+        themesDict.put("Mahmad Royal", themeInfo);
+
+        themeInfo = new ThemeInfo();
         themeInfo.name = "Mahmad Midnight";
         themeInfo.assetName = "mahmadmidnight.attheme";
         themeInfo.previewBackgroundColor = 0xff0f0b1e;
@@ -4075,6 +4085,16 @@ public class Theme {
         themeInfo.sortIndex = 4;
         themes.add(themeInfo);
         themesDict.put("Mahmad Nebula", themeInfo);
+
+        themeInfo = new ThemeInfo();
+        themeInfo.name = "Mahmad Obsidian";
+        themeInfo.assetName = "mahmadobsidian.attheme";
+        themeInfo.previewBackgroundColor = 0xff0b0907;
+        themeInfo.previewInColor = 0xff1c1813;
+        themeInfo.previewOutColor = 0xffd9a441;
+        themeInfo.sortIndex = 5;
+        themes.add(themeInfo);
+        themesDict.put("Mahmad Obsidian", themeInfo);
 
         themeInfo = new ThemeInfo();
         themeInfo.name = "Dark Blue";

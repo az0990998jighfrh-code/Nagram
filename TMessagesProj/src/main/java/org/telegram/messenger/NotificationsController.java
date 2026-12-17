@@ -6502,7 +6502,7 @@ public class NotificationsController extends BaseController implements Notificat
     }
 
     public static int getNotificationIconResId() {
-        return R.drawable.nagram_notification;
+        return R.drawable.mp_notification;
     }
 
     public void loadTopicsNotificationsExceptions(long dialogId, Consumer<HashSet<Integer>> consumer) {

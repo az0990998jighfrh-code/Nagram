@@ -6,6 +6,7 @@ import android.content.SharedPreferences;
 import android.view.View;
 
 import androidx.annotation.NonNull;
+import androidx.core.content.ContextCompat;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.google.gson.JsonElement;
@@ -26,6 +27,8 @@ import org.telegram.ui.Cells.HeaderCell;
 import org.telegram.ui.Cells.TextCell;
 import org.telegram.ui.Cells.TextSettingsCell;
 import org.telegram.ui.DocumentSelectActivity;
+import org.telegram.ui.ThemeActivity;
+import tw.nekomimi.nekogram.settings.cell.MahmadQuickPanelCell;
 
 import java.io.File;
 import java.text.DateFormat;
@@ -60,10 +63,12 @@ public class NekoSettingsActivity extends BaseNekoSettingsActivity {
             "ShowHiddenFeature"
     ));
 
+    private int quickPanelRow;
     private int categoriesRow;
     private int generalRow;
     private int accountRow;
     private int chatRow;
+    private int lookRow;
     private int passcodeRow;
     private int experimentRow;
     private int debugRow;
@@ -109,6 +114,8 @@ public class NekoSettingsActivity extends BaseNekoSettingsActivity {
             presentFragment(new NekoAccountSettingsActivity());
         } else if (position == chatRow) {
             presentFragment(new NekoChatSettingsActivity());
+        } else if (position == lookRow) {
+            presentFragment(new MahmadIconActivity());
         } else if (position == passcodeRow) {
             presentFragment(new NekoPasscodeSettingsActivity());
         } else if (position == experimentRow) {
@@ -160,10 +167,12 @@ public class NekoSettingsActivity extends BaseNekoSettingsActivity {
     protected void updateRows() {
         super.updateRows();
 
+        quickPanelRow = addRow("quickPanel");
         categoriesRow = addRow("categories");
         generalRow = addRow("general");
         accountRow = addRow("account");
         chatRow = addRow("chat");
+        lookRow = addRow("look");
         if (!PasscodeHelper.isSettingsHidden()) {
             passcodeRow = addRow("passcode");
         } else {
@@ -223,20 +232,38 @@ public class NekoSettingsActivity extends BaseNekoSettingsActivity {
                     }
                     break;
                 }
+                case TYPE_QUICK_PANEL: {
+                    MahmadQuickPanelCell quickPanelCell = (MahmadQuickPanelCell) holder.itemView;
+                    quickPanelCell.setListener(new MahmadQuickPanelCell.Listener() {
+                        @Override
+                        public void onOpenThemes() {
+                            presentFragment(new ThemeActivity(ThemeActivity.THEME_TYPE_BASIC));
+                        }
+
+                        @Override
+                        public void onOpenIcons() {
+                            presentFragment(new MahmadIconActivity());
+                        }
+                    });
+                    quickPanelCell.updateStates();
+                    break;
+                }
                 case TYPE_TEXT: {
                     TextCell textCell = (TextCell) holder.itemView;
                     if (position == generalRow) {
-                        textCell.setTextAndIcon(LocaleController.getString(R.string.General), R.drawable.msg_media, divider);
+                        textCell.setTextAndIcon(LocaleController.getString(R.string.General), ContextCompat.getDrawable(mContext, R.drawable.mp_ic_general), divider);
                     } else if (position == accountRow) {
-                        textCell.setTextAndIcon(LocaleController.getString(R.string.Account), R.drawable.msg_contacts, divider);
+                        textCell.setTextAndIcon(LocaleController.getString(R.string.Account), ContextCompat.getDrawable(mContext, R.drawable.mp_ic_account), divider);
                     } else if (position == chatRow) {
-                        textCell.setTextAndIcon(LocaleController.getString(R.string.Chat), R.drawable.msg_discussion, divider);
+                        textCell.setTextAndIcon(LocaleController.getString(R.string.Chat), ContextCompat.getDrawable(mContext, R.drawable.mp_ic_chat), divider);
+                    } else if (position == lookRow) {
+                        textCell.setTextAndIcon(LocaleController.getString(R.string.MahmadLookRow), ContextCompat.getDrawable(mContext, R.drawable.mp_ic_look), divider);
                     } else if (position == passcodeRow) {
-                        textCell.setTextAndIcon(LocaleController.getString(R.string.PasscodeNeko), R.drawable.msg_secret, divider);
+                        textCell.setTextAndIcon(LocaleController.getString(R.string.PasscodeNeko), ContextCompat.getDrawable(mContext, R.drawable.mp_ic_passcode), divider);
                     } else if (position == experimentRow) {
-                        textCell.setTextAndIcon(LocaleController.getString(R.string.Experiment), R.drawable.msg_fave, divider);
+                        textCell.setTextAndIcon(LocaleController.getString(R.string.Experiment), ContextCompat.getDrawable(mContext, R.drawable.mp_ic_lab), divider);
                     } else if (position == debugRow) {
-                        textCell.setTextAndIcon(LocaleController.getString(R.string.DebugMenu), R.drawable.msg_info, divider);
+                        textCell.setTextAndIcon(LocaleController.getString(R.string.DebugMenu), ContextCompat.getDrawable(mContext, R.drawable.mp_ic_debug), divider);
                     }
                     break;
                 }
@@ -245,7 +272,9 @@ public class NekoSettingsActivity extends BaseNekoSettingsActivity {
 
         @Override
         public int getItemViewType(int position) {
-            if (position == categories2Row || position == about2Row || position == settings2Row) {
+            if (position == quickPanelRow) {
+                return TYPE_QUICK_PANEL;
+            } else if (position == categories2Row || position == about2Row || position == settings2Row) {
                 return TYPE_SHADOW;
             } else if (position == categoriesRow || position == aboutRow || position == settingsRow) {
                 return TYPE_HEADER;

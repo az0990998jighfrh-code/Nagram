@@ -429,4 +429,24 @@
     <string name="BackupThemeData">Backup theme data</string>
     <string name="QuickPinChat">Quick pin chat from chat menu</string>
     <string name="QuickPinMessage">Quick pin message from selection menu</string>
+    <string name="AppIconMahmadGold">Mahmad Gold</string>
+    <string name="AppIconMahmadRose">Mahmad Rose</string>
+    <string name="AppIconMahmadNebula">Mahmad Nebula</string>
+    <string name="AppIconMahmadBlackGlass">Mahmad Black Glass</string>
+    <string name="MahmadIcons">Mahmad Icons</string>
+    <string name="MahmadIconsInfo">Choose your favorite Mahmad Paydar icon. It changes on the home screen right away.</string>
+    <string name="MahmadQuickAccess">Quick access</string>
+    <string name="MahmadQuickAccessSubtitle">Your favorite tools, one tap away</string>
+    <string name="QuickAntiDelete">Anti-delete</string>
+    <string name="QuickGhost">Ghost mode</string>
+    <string name="QuickThemes">Themes</string>
+    <string name="QuickIcons">Icons</string>
+    <string name="QuickOn">On</string>
+    <string name="QuickOff">Off</string>
+    <string name="QuickActive">Active</string>
+    <string name="QuickInactive">Off</string>
+    <string name="QuickChange">Change</string>
+    <string name="QuickPinAction">Quick pin</string>
+    <string name="MahmadLookRow">Icons &amp; look</string>
+    <string name="MahmadLookTitle">Exclusive Mahmad icons</string>
 </resources>

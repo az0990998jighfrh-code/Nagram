@@ -22,6 +22,7 @@ import org.telegram.ui.ActionBar.BaseFragment;
 import org.telegram.ui.ActionBar.SimpleActionBar;
 import org.telegram.ui.ActionBar.Theme;
 import org.telegram.ui.ActionBar.ThemeBind;
+import org.telegram.ui.Cells.AppIconsSelectorCell;
 import org.telegram.ui.Cells.CheckBoxCell;
 import org.telegram.ui.Cells.CreationTextCell;
 import org.telegram.ui.Cells.HeaderCell;
@@ -45,6 +46,8 @@ import org.telegram.ui.Components.URLSpanNoUnderline;
 import java.util.HashMap;
 import java.util.Locale;
 
+import tw.nekomimi.nekogram.settings.cell.MahmadQuickPanelCell;
+
 public abstract class BaseNekoSettingsActivity extends BaseFragment {
 
     public static final Object PARTIAL = new Object();
@@ -66,6 +69,8 @@ public abstract class BaseNekoSettingsActivity extends BaseFragment {
     public static final int TYPE_FLICKER = 15;
     public static final int TYPE_CHECK2 = 16;
     public static final int TYPE_CHECKBOX2 = 17;
+    public static final int TYPE_QUICK_PANEL = 18;
+    public static final int TYPE_ICON_SELECTOR = 19;
 
 
     protected RecyclerListView listView;
@@ -331,6 +336,12 @@ public abstract class BaseNekoSettingsActivity extends BaseFragment {
                     checkBoxCell.getCheckBoxRound().setColor(Theme.key_switch2TrackChecked, Theme.key_radioBackground, Theme.key_checkboxCheck);
                     checkBoxCell.setEnabled(true);
                     view = checkBoxCell;
+                    break;
+                case TYPE_QUICK_PANEL:
+                    view = new MahmadQuickPanelCell(mContext);
+                    break;
+                case TYPE_ICON_SELECTOR:
+                    view = new AppIconsSelectorCell(mContext, BaseNekoSettingsActivity.this, currentAccount);
                     break;
             }
             //noinspection ConstantConditions
