@@ -271,7 +271,9 @@ public class AndroidUtilities {
 
     public static Typeface bold() {
         if (mediumTypeface == null) {
-            if (SharedConfig.useSystemBoldFont && Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+            if (NekoConfig.mahmadPersianFont.Bool()) {
+                mediumTypeface = getTypeface(TYPEFACE_ROBOTO_MEDIUM);
+            } else if (SharedConfig.useSystemBoldFont && Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
                 mediumTypeface = Typeface.create(null, 500, false);
             } else {
                 mediumTypeface = getTypeface(TYPEFACE_ROBOTO_MEDIUM);
@@ -2490,8 +2492,51 @@ public class AndroidUtilities {
         return result;
     }
 
+    private static Typeface getMahmadPersianTypeface(String assetPath) {
+        String cacheKey = "mahmadPersian:" + assetPath;
+        Typeface cached = typefaceCache.get(cacheKey);
+        if (cached != null) {
+            return cached;
+        }
+        Typeface base = typefaceCache.get("fonts/vazirmatn.ttf");
+        if (base == null) {
+            try {
+                base = Typeface.createFromAsset(ApplicationLoader.applicationContext.getAssets(), "fonts/vazirmatn.ttf");
+            } catch (Exception e) {
+                if (BuildVars.LOGS_ENABLED) {
+                    FileLog.e("Could not load Mahmad Persian font: " + e.getMessage());
+                }
+                return null;
+            }
+            typefaceCache.put("fonts/vazirmatn.ttf", base);
+        }
+        int style = Typeface.NORMAL;
+        if (assetPath.contains("italic")) {
+            style |= Typeface.ITALIC;
+        }
+        if (assetPath.contains("medium") || assetPath.contains("bold") || assetPath.contains("rextrabold")) {
+            style |= Typeface.BOLD;
+        }
+        Typeface result = style == Typeface.NORMAL ? base : Typeface.create(base, style);
+        typefaceCache.put(cacheKey, result);
+        return result;
+    }
+
     public static Typeface getTypeface(String assetPath) {
         synchronized (typefaceCache) {
+            if (NekoConfig.mahmadPersianFont.Bool()
+                    && assetPath != null
+                    && assetPath.startsWith("fonts/")
+                    && !assetPath.contains("gram")
+                    && !assetPath.contains("currency")
+                    && !assetPath.contains("num.")
+                    && !assetPath.contains("mono")
+                    && !assetPath.contains("condensed")) {
+                Typeface persian = getMahmadPersianTypeface(assetPath);
+                if (persian != null) {
+                    return persian;
+                }
+            }
             if (NekoConfig.typeface.Bool() && Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
                 if (assetPath.contains("medium") && assetPath.contains("italic")) {
                     return Typeface.create("sans-serif-medium", Typeface.ITALIC);

@@ -19,6 +19,11 @@ import org.telegram.messenger.R;
 import org.telegram.messenger.UserConfig;
 import org.telegram.ui.ActionBar.Theme;
 
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+
 import tw.nekomimi.nekogram.NekoConfig;
 import xyz.nextalone.nagram.NaConfig;
 
@@ -27,13 +32,20 @@ public class MahmadQuickPanelCell extends FrameLayout {
     public interface Listener {
         void onOpenThemes();
         void onOpenIcons();
+        void onOpenSavedMessages();
+        void onOpenPasscode();
+        void onCustomize();
     }
 
-    private final QuickButton antiDeleteButton;
-    private final QuickButton ghostButton;
-    private final QuickButton themeButton;
-    private final QuickButton iconsButton;
+    private static final String DEFAULT_ACTIONS = "antiDelete,ghost,themes,icons";
+    private static final String[] ALL_ACTIONS = new String[]{
+            "antiDelete", "ghost", "themes", "icons", "saved", "passcode"
+    };
+
+    private final LinearLayout buttonsContainer;
+    private final Map<String, QuickButton> buttons = new LinkedHashMap<>();
     private Listener listener;
+    private String lastActions;
 
     public MahmadQuickPanelCell(Context context) {
         super(context);
@@ -52,13 +64,33 @@ public class MahmadQuickPanelCell extends FrameLayout {
         panel.setBackground(background);
         addView(panel, new LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT));
 
+        LinearLayout headerRow = new LinearLayout(context);
+        headerRow.setOrientation(LinearLayout.HORIZONTAL);
+        headerRow.setGravity(Gravity.CENTER_VERTICAL);
+        panel.addView(headerRow, new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT));
+
         TextView title = new TextView(context);
         title.setText(LocaleController.getString(R.string.MahmadQuickAccess));
         title.setTextColor(Color.WHITE);
         title.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 16);
         title.setTypeface(AndroidUtilities.bold());
         title.setGravity(LocaleController.isRTL ? Gravity.RIGHT : Gravity.LEFT);
-        panel.addView(title, new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT));
+        LinearLayout.LayoutParams titleLp = new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f);
+        headerRow.addView(title, titleLp);
+
+        TextView customize = new TextView(context);
+        customize.setText(LocaleController.getString(R.string.QuickCustomize));
+        customize.setTextColor(0xCCFFFFFF);
+        customize.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 11);
+        customize.setTypeface(AndroidUtilities.bold());
+        customize.setGravity(Gravity.CENTER);
+        customize.setPadding(AndroidUtilities.dp(10), AndroidUtilities.dp(5), AndroidUtilities.dp(10), AndroidUtilities.dp(5));
+        customize.setBackground(Theme.createSimpleSelectorRoundRectDrawable(AndroidUtilities.dp(11), 0x22FFFFFF, 0x44FFFFFF));
+        customize.setOnClickListener(v -> {
+            v.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP);
+            if (listener != null) listener.onCustomize();
+        });
+        headerRow.addView(customize, new LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT));
 
         TextView subtitle = new TextView(context);
         subtitle.setText(LocaleController.getString(R.string.MahmadQuickAccessSubtitle));
@@ -69,50 +101,146 @@ public class MahmadQuickPanelCell extends FrameLayout {
         subtitleLp.topMargin = AndroidUtilities.dp(2);
         panel.addView(subtitle, subtitleLp);
 
-        LinearLayout buttonsRow = new LinearLayout(context);
-        buttonsRow.setOrientation(LinearLayout.HORIZONTAL);
-        buttonsRow.setGravity(Gravity.CENTER_VERTICAL);
+        buttonsContainer = new LinearLayout(context);
+        buttonsContainer.setOrientation(LinearLayout.VERTICAL);
         LinearLayout.LayoutParams rowLp = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
-        rowLp.topMargin = AndroidUtilities.dp(13);
-        panel.addView(buttonsRow, rowLp);
-
-        antiDeleteButton = new QuickButton(context, R.drawable.msg_delete, 0xFFE4485F, 0xFFFF7A8C,
-                LocaleController.getString(R.string.QuickAntiDelete));
-        antiDeleteButton.setOnClickListener(v -> {
-            v.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP);
-            boolean value = !NaConfig.INSTANCE.getKeepDeletedMessages().Bool();
-            NaConfig.INSTANCE.getKeepDeletedMessages().setConfigBool(value);
-            updateStates();
-        });
-        buttonsRow.addView(antiDeleteButton, weightedParams());
-
-        ghostButton = new QuickButton(context, R.drawable.msg_secret, 0xFF6A3DF0, 0xFFA07CFF,
-                LocaleController.getString(R.string.QuickGhost));
-        ghostButton.setOnClickListener(v -> {
-            v.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP);
-            NekoConfig.toggleGhostMode();
-            NotificationCenter.getInstance(UserConfig.selectedAccount).postNotificationName(NotificationCenter.mainUserInfoChanged);
-            updateStates();
-        });
-        buttonsRow.addView(ghostButton, weightedParams());
-
-        themeButton = new QuickButton(context, R.drawable.msg_theme, 0xFFE03C86, 0xFFFF75AC,
-                LocaleController.getString(R.string.QuickThemes));
-        themeButton.setOnClickListener(v -> {
-            v.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP);
-            if (listener != null) listener.onOpenThemes();
-        });
-        buttonsRow.addView(themeButton, weightedParams());
-
-        iconsButton = new QuickButton(context, R.drawable.msg_premium_icons, 0xFFB07816, 0xFFF0BE55,
-                LocaleController.getString(R.string.QuickIcons));
-        iconsButton.setOnClickListener(v -> {
-            v.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP);
-            if (listener != null) listener.onOpenIcons();
-        });
-        buttonsRow.addView(iconsButton, weightedParams());
+        rowLp.topMargin = AndroidUtilities.dp(11);
+        panel.addView(buttonsContainer, rowLp);
 
         updateStates();
+    }
+
+    public void setListener(Listener listener) {
+        this.listener = listener;
+    }
+
+    private static String sanitizeActions(String raw) {
+        if (raw == null || raw.trim().isEmpty()) {
+            return DEFAULT_ACTIONS;
+        }
+        StringBuilder result = new StringBuilder();
+        for (String action : raw.split(",")) {
+            String value = action.trim();
+            if (value.isEmpty()) continue;
+            boolean valid = false;
+            for (String allowed : ALL_ACTIONS) {
+                if (allowed.equals(value)) {
+                    valid = true;
+                    break;
+                }
+            }
+            if (!valid) continue;
+            if (result.indexOf(value) >= 0) continue;
+            if (result.length() > 0) result.append(',');
+            result.append(value);
+        }
+        return result.length() == 0 ? DEFAULT_ACTIONS : result.toString();
+    }
+
+    private static String getLabel(String action) {
+        switch (action) {
+            case "antiDelete":
+                return LocaleController.getString(R.string.QuickAntiDelete);
+            case "ghost":
+                return LocaleController.getString(R.string.QuickGhost);
+            case "themes":
+                return LocaleController.getString(R.string.QuickThemes);
+            case "icons":
+                return LocaleController.getString(R.string.QuickIcons);
+            case "saved":
+                return LocaleController.getString(R.string.QuickSaved);
+            case "passcode":
+                return LocaleController.getString(R.string.QuickLock);
+            default:
+                return "";
+        }
+    }
+
+    private static int getIcon(String action) {
+        switch (action) {
+            case "antiDelete":
+                return R.drawable.msg_delete;
+            case "ghost":
+                return R.drawable.msg_secret;
+            case "themes":
+                return R.drawable.msg_theme;
+            case "icons":
+                return R.drawable.msg_premium_icons;
+            case "saved":
+                return R.drawable.menu_saved;
+            case "passcode":
+                return R.drawable.mp_ic_passcode;
+            default:
+                return R.drawable.msg_theme;
+        }
+    }
+
+    private static int getColorStart(String action) {
+        switch (action) {
+            case "antiDelete":
+                return 0xFFE4485F;
+            case "ghost":
+                return 0xFF6A3DF0;
+            case "themes":
+                return 0xFFE03C86;
+            case "icons":
+                return 0xFFB07816;
+            case "saved":
+                return 0xFF1478C9;
+            case "passcode":
+                return 0xFF138A5B;
+            default:
+                return 0xFF6B2BB8;
+        }
+    }
+
+    private static int getColorEnd(String action) {
+        switch (action) {
+            case "antiDelete":
+                return 0xFFFF7A8C;
+            case "ghost":
+                return 0xFFA07CFF;
+            case "themes":
+                return 0xFFFF75AC;
+            case "icons":
+                return 0xFFF0BE55;
+            case "saved":
+                return 0xFF55C1FF;
+            case "passcode":
+                return 0xFF52D99A;
+            default:
+                return 0xFFB07CFF;
+        }
+    }
+
+    private void rebuildButtons(String actions) {
+        buttonsContainer.removeAllViews();
+        buttons.clear();
+        List<String> list = new ArrayList<>();
+        for (String action : actions.split(",")) {
+            if (!action.isEmpty()) list.add(action);
+        }
+        int columns = list.size() > 4 ? 3 : Math.max(1, list.size());
+        LinearLayout row = null;
+        for (int i = 0; i < list.size(); i++) {
+            if (i % columns == 0) {
+                row = new LinearLayout(getContext());
+                row.setOrientation(LinearLayout.HORIZONTAL);
+                row.setGravity(Gravity.CENTER_VERTICAL);
+                LinearLayout.LayoutParams rowLp = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+                if (i > 0) rowLp.topMargin = AndroidUtilities.dp(4);
+                buttonsContainer.addView(row, rowLp);
+            }
+            String action = list.get(i);
+            QuickButton button = new QuickButton(getContext(), getIcon(action), getColorStart(action), getColorEnd(action), getLabel(action));
+            button.setOnClickListener(v -> {
+                v.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP);
+                onActionClick(action);
+            });
+            buttons.put(action, button);
+            row.addView(button, weightedParams());
+        }
+        lastActions = actions;
     }
 
     private LinearLayout.LayoutParams weightedParams() {
@@ -121,17 +249,53 @@ public class MahmadQuickPanelCell extends FrameLayout {
         return lp;
     }
 
-    public void setListener(Listener listener) {
-        this.listener = listener;
+    private void onActionClick(String action) {
+        switch (action) {
+            case "antiDelete": {
+                boolean value = !NaConfig.INSTANCE.getKeepDeletedMessages().Bool();
+                NaConfig.INSTANCE.getKeepDeletedMessages().setConfigBool(value);
+                updateStates();
+                break;
+            }
+            case "ghost": {
+                NekoConfig.toggleGhostMode();
+                NotificationCenter.getInstance(UserConfig.selectedAccount).postNotificationName(NotificationCenter.mainUserInfoChanged);
+                updateStates();
+                break;
+            }
+            case "themes":
+                if (listener != null) listener.onOpenThemes();
+                break;
+            case "icons":
+                if (listener != null) listener.onOpenIcons();
+                break;
+            case "saved":
+                if (listener != null) listener.onOpenSavedMessages();
+                break;
+            case "passcode":
+                if (listener != null) listener.onOpenPasscode();
+                break;
+        }
     }
 
     public void updateStates() {
-        antiDeleteButton.setState(NaConfig.INSTANCE.getKeepDeletedMessages().Bool(),
-                LocaleController.getString(NaConfig.INSTANCE.getKeepDeletedMessages().Bool() ? R.string.QuickOn : R.string.QuickOff));
-        boolean ghost = NekoConfig.isGhostModeActive();
-        ghostButton.setState(ghost, LocaleController.getString(ghost ? R.string.QuickActive : R.string.QuickInactive));
-        themeButton.setState(true, LocaleController.getString(R.string.QuickChange));
-        iconsButton.setState(true, LocaleController.getString(R.string.QuickChange));
+        String actions = sanitizeActions(NekoConfig.quickPanelActions.String());
+        if (!actions.equals(lastActions)) {
+            rebuildButtons(actions);
+        }
+        for (Map.Entry<String, QuickButton> entry : buttons.entrySet()) {
+            String action = entry.getKey();
+            QuickButton button = entry.getValue();
+            if ("antiDelete".equals(action)) {
+                boolean enabled = NaConfig.INSTANCE.getKeepDeletedMessages().Bool();
+                button.setState(enabled, LocaleController.getString(enabled ? R.string.QuickOn : R.string.QuickOff));
+            } else if ("ghost".equals(action)) {
+                boolean active = NekoConfig.isGhostModeActive();
+                button.setState(active, LocaleController.getString(active ? R.string.QuickActive : R.string.QuickInactive));
+            } else {
+                button.setState(true, LocaleController.getString(R.string.QuickOpen));
+            }
+        }
     }
 
     private static class QuickButton extends LinearLayout {

@@ -98,6 +98,8 @@ public class NekoExperimentalSettingsActivity extends BaseNekoXSettingsActivity 
     private final AbstractConfigCell disableSecondAddressRow = cellGroup.appendCell(new ConfigCellTextCheck(NaConfig.INSTANCE.getDisableSecondAddress()));
     private final AbstractConfigCell forceCopyRow = cellGroup.appendCell(new ConfigCellTextCheck(NaConfig.INSTANCE.getForceCopy()));
     private final AbstractConfigCell keepDeletedMessagesRow = cellGroup.appendCell(new ConfigCellTextCheck(NaConfig.INSTANCE.getKeepDeletedMessages()));
+    private final AbstractConfigCell keepDeletedMediaRow = cellGroup.appendCell(new ConfigCellTextCheck(NaConfig.INSTANCE.getKeepDeletedMedia()));
+    private final AbstractConfigCell keepDeletedStoriesRow = cellGroup.appendCell(new ConfigCellTextCheck(NaConfig.INSTANCE.getKeepDeletedStories()));
     private final AbstractConfigCell antiDeleteToastRow = cellGroup.appendCell(new ConfigCellTextCheck(NaConfig.INSTANCE.getAntiDeleteToast()));
     private final AbstractConfigCell disableFlagSecureRow = cellGroup.appendCell(new ConfigCellTextCheck(NaConfig.INSTANCE.getDisableFlagSecure()));
     private final AbstractConfigCell audioEnhanceRow = cellGroup.appendCell(new ConfigCellTextCheck(NaConfig.INSTANCE.getNoiseSuppressAndVoiceEnhance()));
@@ -573,6 +575,8 @@ public class NekoExperimentalSettingsActivity extends BaseNekoXSettingsActivity 
 
             cellGroup.rows.remove(forceCopyRow);
             cellGroup.rows.remove(keepDeletedMessagesRow);
+            cellGroup.rows.remove(keepDeletedMediaRow);
+            cellGroup.rows.remove(keepDeletedStoriesRow);
             cellGroup.rows.remove(antiDeleteToastRow);
             cellGroup.rows.remove(disableFlagSecureRow);
             cellGroup.rows.remove(hideSponsoredMessageRow);

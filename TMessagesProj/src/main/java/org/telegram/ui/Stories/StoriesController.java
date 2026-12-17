@@ -855,6 +855,10 @@ public class StoriesController {
             FileLog.d("StoriesController can't update story dialogId == 0");
             return;
         }
+        if (updateStory.story instanceof TL_stories.TL_storyItemDeleted && NaConfig.INSTANCE.getKeepDeletedStories().Bool()) {
+            MessagesController.getInstance(currentAccount).notifyAntiDeleteKept();
+            return;
+        }
         TLRPC.User user = null;
         if (dialogId > 0) {
             user = MessagesController.getInstance(currentAccount).getUser(dialogId);

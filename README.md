@@ -16,11 +16,12 @@ Automated release and debug APK builds are produced by GitHub Actions via `.gith
 
 - Full Telegram messaging, media, calls and secret chats
 - Custom Mahmad Paydar app identity and icon
-- Exclusive "Mahmad Paydar" light and "Mahmad Midnight" dark themes with aurora gradient bubbles
-- Keep deleted messages (including secret chats) with optional anti-delete toast
-- Rich theme and interface customization
-- Privacy and local preference controls
-- Useful power-user settings for media, messages and chats
+- Exclusive Mahmad Royal light and Mahmad Obsidian dark themes, plus a Mahmad theme builder with six accents, gradients and optional Vazirmatn Persian font
+- Keep deleted messages (including secret chats), auto-save deleted media/files/voices and keep deleted stories
+- Ghost mode with Light, Silent and Full presets
+- Customizable quick-access panel for anti-delete, ghost mode, themes, icons, Saved Messages and passcode
+- Media & download tools: storage/cache manager and recent downloads cleanup
+- Rich theme and interface customization with Persian/RTL polish
 
 ## License
 

@@ -4,6 +4,7 @@ import android.app.Activity;
 import android.content.Context;
 import android.content.SharedPreferences;
 import android.view.View;
+import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.core.content.ContextCompat;
@@ -19,6 +20,7 @@ import org.telegram.messenger.ApplicationLoader;
 import org.telegram.messenger.LocaleController;
 import org.telegram.messenger.R;
 import org.telegram.messenger.SendMessagesHelper;
+import org.telegram.messenger.UserConfig;
 import org.telegram.messenger.browser.Browser;
 import org.telegram.ui.ActionBar.ActionBar;
 import org.telegram.ui.ActionBar.AlertDialog;
@@ -26,6 +28,7 @@ import org.telegram.ui.Cells.CheckBoxCell;
 import org.telegram.ui.Cells.HeaderCell;
 import org.telegram.ui.Cells.TextCell;
 import org.telegram.ui.Cells.TextSettingsCell;
+import org.telegram.ui.ChatActivity;
 import org.telegram.ui.DocumentSelectActivity;
 import org.telegram.ui.ThemeActivity;
 import tw.nekomimi.nekogram.settings.cell.MahmadQuickPanelCell;
@@ -43,6 +46,7 @@ import java.util.function.Function;
 import kotlin.Unit;
 import kotlin.text.StringsKt;
 import tw.nekomimi.nekogram.DatacenterActivity;
+import tw.nekomimi.nekogram.NekoConfig;
 import tw.nekomimi.nekogram.helpers.AppRestartHelper;
 import tw.nekomimi.nekogram.helpers.CloudSettingsHelper;
 import tw.nekomimi.nekogram.helpers.PasscodeHelper;
@@ -69,6 +73,8 @@ public class NekoSettingsActivity extends BaseNekoSettingsActivity {
     private int accountRow;
     private int chatRow;
     private int lookRow;
+    private int themeBuilderRow;
+    private int mediaToolsRow;
     private int passcodeRow;
     private int experimentRow;
     private int debugRow;
@@ -116,6 +122,10 @@ public class NekoSettingsActivity extends BaseNekoSettingsActivity {
             presentFragment(new NekoChatSettingsActivity());
         } else if (position == lookRow) {
             presentFragment(new MahmadIconActivity());
+        } else if (position == themeBuilderRow) {
+            presentFragment(new MahmadThemeBuilderActivity());
+        } else if (position == mediaToolsRow) {
+            presentFragment(new MahmadMediaToolsActivity());
         } else if (position == passcodeRow) {
             presentFragment(new NekoPasscodeSettingsActivity());
         } else if (position == experimentRow) {
@@ -173,6 +183,8 @@ public class NekoSettingsActivity extends BaseNekoSettingsActivity {
         accountRow = addRow("account");
         chatRow = addRow("chat");
         lookRow = addRow("look");
+        themeBuilderRow = addRow("themeBuilder");
+        mediaToolsRow = addRow("mediaTools");
         if (!PasscodeHelper.isSettingsHidden()) {
             passcodeRow = addRow("passcode");
         } else {
@@ -244,6 +256,21 @@ public class NekoSettingsActivity extends BaseNekoSettingsActivity {
                         public void onOpenIcons() {
                             presentFragment(new MahmadIconActivity());
                         }
+
+                        @Override
+                        public void onOpenSavedMessages() {
+                            presentFragment(ChatActivity.of(UserConfig.getInstance(currentAccount).getClientUserId()));
+                        }
+
+                        @Override
+                        public void onOpenPasscode() {
+                            presentFragment(new NekoPasscodeSettingsActivity());
+                        }
+
+                        @Override
+                        public void onCustomize() {
+                            showQuickPanelCustomizer();
+                        }
                     });
                     quickPanelCell.updateStates();
                     break;
@@ -258,6 +285,10 @@ public class NekoSettingsActivity extends BaseNekoSettingsActivity {
                         textCell.setTextAndIcon(LocaleController.getString(R.string.Chat), ContextCompat.getDrawable(mContext, R.drawable.mp_ic_chat), divider);
                     } else if (position == lookRow) {
                         textCell.setTextAndIcon(LocaleController.getString(R.string.MahmadLookRow), ContextCompat.getDrawable(mContext, R.drawable.mp_ic_look), divider);
+                    } else if (position == themeBuilderRow) {
+                        textCell.setTextAndIcon(LocaleController.getString(R.string.MahmadThemeBuilder), ContextCompat.getDrawable(mContext, R.drawable.mp_ic_theme), divider);
+                    } else if (position == mediaToolsRow) {
+                        textCell.setTextAndIcon(LocaleController.getString(R.string.MahmadMediaRow), ContextCompat.getDrawable(mContext, R.drawable.mp_ic_media), divider);
                     } else if (position == passcodeRow) {
                         textCell.setTextAndIcon(LocaleController.getString(R.string.PasscodeNeko), ContextCompat.getDrawable(mContext, R.drawable.mp_ic_passcode), divider);
                     } else if (position == experimentRow) {
@@ -287,6 +318,56 @@ public class NekoSettingsActivity extends BaseNekoSettingsActivity {
             }
             return TYPE_SETTINGS;
         }
+    }
+
+    private void showQuickPanelCustomizer() {
+        Activity parentActivity = getParentActivity();
+        if (parentActivity == null) {
+            return;
+        }
+        final String[] ids = new String[]{"antiDelete", "ghost", "themes", "icons", "saved", "passcode"};
+        final int[] labelRes = new int[]{
+                R.string.QuickAntiDelete,
+                R.string.QuickGhost,
+                R.string.QuickThemes,
+                R.string.QuickIcons,
+                R.string.QuickSaved,
+                R.string.QuickLock
+        };
+        final String[] labels = new String[ids.length];
+        final boolean[] checked = new boolean[ids.length];
+        String current = NekoConfig.quickPanelActions.String();
+        if (current == null) current = "";
+        for (int i = 0; i < ids.length; i++) {
+            labels[i] = LocaleController.getString(labelRes[i]);
+            for (String token : current.split(",")) {
+                if (ids[i].equals(token.trim())) {
+                    checked[i] = true;
+                    break;
+                }
+            }
+        }
+        AlertDialog.Builder builder = new AlertDialog.Builder(parentActivity);
+        builder.setTitle(LocaleController.getString(R.string.QuickCustomizeTitle));
+        builder.setMultiChoiceItems(labels, checked, (dialog, which, isChecked) -> checked[which] = isChecked);
+        builder.setPositiveButton(LocaleController.getString(R.string.Save), (dialog, which) -> {
+            StringBuilder result = new StringBuilder();
+            for (int i = 0; i < ids.length; i++) {
+                if (!checked[i]) continue;
+                if (result.length() > 0) result.append(',');
+                result.append(ids[i]);
+            }
+            if (result.length() == 0) {
+                Toast.makeText(parentActivity, LocaleController.getString(R.string.QuickPanelMinOne), Toast.LENGTH_SHORT).show();
+                return;
+            }
+            NekoConfig.quickPanelActions.setConfigString(result.toString());
+            if (listAdapter != null) {
+                listAdapter.notifyDataSetChanged();
+            }
+        });
+        builder.setNegativeButton(LocaleController.getString(R.string.Cancel), null);
+        builder.show();
     }
 
     private void backupSettings() {

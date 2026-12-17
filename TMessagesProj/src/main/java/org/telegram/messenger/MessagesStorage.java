@@ -8208,6 +8208,52 @@ public class MessagesStorage extends BaseController {
         return ref.get();
     }
 
+    public void getMessageAsync(long dialogId, long msgId, Utilities.Callback<TLRPC.Message> callback) {
+        storageQueue.postRunnable(() -> {
+            TLRPC.Message message = getMessageInternal(dialogId, msgId);
+            if (callback != null) {
+                callback.run(message);
+            }
+        });
+    }
+
+    public void getMessageByIdAsync(int msgId, Utilities.Callback<TLRPC.Message> callback) {
+        storageQueue.postRunnable(() -> {
+            TLRPC.Message message = getMessageInternalById(msgId);
+            if (callback != null) {
+                callback.run(message);
+            }
+        });
+    }
+
+    private TLRPC.Message getMessageInternalById(int msgId) {
+        SQLiteCursor cursor = null;
+        TLRPC.Message result = null;
+        try {
+            cursor = database.queryFinalized("SELECT data FROM messages_v2 WHERE mid = " + msgId + " AND is_channel = 0 LIMIT 1");
+            while (cursor.next()) {
+                NativeByteBuffer data = cursor.byteBufferValue(0);
+                if (data != null) {
+                    TLRPC.Message message = TLRPC.Message.TLdeserialize(data, data.readInt32(false), false);
+                    if (message != null) {
+                        message.readAttachPath(data, getUserConfig().clientUserId);
+                    }
+                    data.reuse();
+                    result = message;
+                }
+            }
+            cursor.dispose();
+            cursor = null;
+        } catch (Exception e) {
+            checkSQLException(e);
+        } finally {
+            if (cursor != null) {
+                cursor.dispose();
+            }
+        }
+        return result;
+    }
+
     private TLRPC.Message getMessageInternal(long dialogId, long msgId) {
         SQLiteCursor cursor = null;
         TLRPC.Message result = null;

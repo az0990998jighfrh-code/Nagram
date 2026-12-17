@@ -24,6 +24,8 @@ import org.telegram.tgnet.NativeByteBuffer;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stories;
 
+import xyz.nextalone.nagram.NaConfig;
+
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
@@ -473,6 +475,9 @@ public class StoriesStorage {
             SQLiteCursor cursor = null;
             try {
                 long dialogId = DialogObject.getPeerDialogId(updateStory.peer);
+                if (updateStory.story instanceof TL_stories.TL_storyItemDeleted && NaConfig.INSTANCE.getKeepDeletedStories().Bool()) {
+                    return;
+                }
                 int count = 0;
                 int storyId = updateStory.story.id;
                 boolean storyExist = false;

@@ -8339,6 +8339,32 @@ public class Theme {
         }
     }
 
+    private static void applyMahmadPersianTypeface() {
+        if (!NekoConfig.mahmadPersianFont.Bool()) {
+            return;
+        }
+        Typeface normal = AndroidUtilities.getTypeface("fonts/vazirmatn.ttf");
+        Typeface bold = AndroidUtilities.getTypeface("fonts/mw_bold.ttf");
+        if (normal != null) {
+            if (chat_msgTextPaint != null) chat_msgTextPaint.setTypeface(normal);
+            if (chat_msgGameTextPaint != null) chat_msgGameTextPaint.setTypeface(normal);
+            if (chat_replyTextPaint != null) chat_replyTextPaint.setTypeface(normal);
+            if (chat_quoteTextPaint != null) chat_quoteTextPaint.setTypeface(normal);
+            if (chat_explanationTextPaint != null) chat_explanationTextPaint.setTypeface(normal);
+            if (chat_titleLabelTextPaint != null) chat_titleLabelTextPaint.setTypeface(normal);
+            if (chat_forwardNamePaint != null) chat_forwardNamePaint.setTypeface(normal);
+            if (chat_adminPaint != null) chat_adminPaint.setTypeface(normal);
+            if (chat_timePaint != null) chat_timePaint.setTypeface(normal);
+            if (chat_ephemeralPaint != null) chat_ephemeralPaint.setTypeface(normal);
+        }
+        if (bold != null) {
+            if (chat_namePaint != null) chat_namePaint.setTypeface(bold);
+            if (chat_replyNamePaint != null) chat_replyNamePaint.setTypeface(bold);
+            if (chat_topicTextPaint != null) chat_topicTextPaint.setTypeface(bold);
+            if (chat_msgBotButtonPaint != null) chat_msgBotButtonPaint.setTypeface(bold);
+        }
+    }
+
     public static void createCommonMessageResources() {
         synchronized (sync) {
             if (chat_msgTextPaint == null) {
@@ -8372,6 +8398,8 @@ public class Theme {
                 chat_msgCodeBgPaint = new TextPaint(TextPaint.ANTI_ALIAS_FLAG);
                 chat_ephemeralPaint = new TextPaint(TextPaint.ANTI_ALIAS_FLAG);
             }
+
+            applyMahmadPersianTypeface();
 
             final float[] emojiSizePercents = new float[] {.68f, .46f, .34f, .28f, .22f, .19f};
             for (int i = 0; i < chat_msgTextPaintEmoji.length; ++i) {
@@ -8507,6 +8535,7 @@ public class Theme {
             addChatPaint(key_paint_chatComposeBackground, chat_composeBackgroundPaint, key_chat_messagePanelBackground);
             addChatPaint(key_paint_chatTimeBackground, chat_timeBackgroundPaint, key_chat_mediaTimeBackground);
         }
+        applyMahmadPersianTypeface();
     }
 
     public static void createChatResources(Context context, boolean fontsOnly) {

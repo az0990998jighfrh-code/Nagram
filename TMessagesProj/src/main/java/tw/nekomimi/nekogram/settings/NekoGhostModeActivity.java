@@ -11,6 +11,7 @@ package tw.nekomimi.nekogram.settings;
 
 import android.content.Context;
 import android.view.View;
+import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
@@ -35,6 +36,12 @@ public class NekoGhostModeActivity extends BaseNekoSettingsActivity {
     private int sendReadStoryPacketsRow;
     private int sendOfflineAfterOnlineRow;
     private int markReadAfterSendRow;
+
+    private int ghostPresetsHeaderRow;
+    private int ghostPresetLightRow;
+    private int ghostPresetSilentRow;
+    private int ghostPresetFullRow;
+    private int ghostPresetInfoRow;
 
     private int ghostDividerRow;
     private int DrawerHeaderRow;
@@ -61,6 +68,11 @@ public class NekoGhostModeActivity extends BaseNekoSettingsActivity {
             sendOfflineAfterOnlineRow = -1;
         }
         markReadAfterSendRow = addRow();
+        ghostPresetsHeaderRow = addRow();
+        ghostPresetLightRow = addRow();
+        ghostPresetSilentRow = addRow();
+        ghostPresetFullRow = addRow();
+        ghostPresetInfoRow = addRow();
         ghostDividerRow = addRow();
         DrawerHeaderRow = addRow();
         showGhostToggleInDrawerRow = addRow();
@@ -81,14 +93,29 @@ public class NekoGhostModeActivity extends BaseNekoSettingsActivity {
     private void updateGhostViews() {
         var isActive = NekoConfig.isGhostModeActive();
 
-        listAdapter.notifyItemChanged(GhostModeTitleRow, PARTIAL);
-        listAdapter.notifyItemChanged(sendReadMessagePacketsRow, !isActive);
-        listAdapter.notifyItemChanged(sendOnlinePacketsRow, !isActive);
-        listAdapter.notifyItemChanged(sendUploadProgressRow, !isActive);
-        listAdapter.notifyItemChanged(sendReadStoryPacketsRow,!isActive);
-        listAdapter.notifyItemChanged(sendOfflineAfterOnlineRow, isActive);
+        notifyRow(GhostModeTitleRow, PARTIAL);
+        notifyRow(sendReadMessagePacketsRow, !isActive);
+        notifyRow(sendOnlinePacketsRow, !isActive);
+        notifyRow(sendUploadProgressRow, !isActive);
+        notifyRow(sendReadStoryPacketsRow, !isActive);
+        notifyRow(sendOfflineAfterOnlineRow, isActive);
+        notifyRow(ghostPresetLightRow);
+        notifyRow(ghostPresetSilentRow);
+        notifyRow(ghostPresetFullRow);
 
         NotificationCenter.getInstance(UserConfig.selectedAccount).postNotificationName(NotificationCenter.mainUserInfoChanged);
+    }
+
+    private void notifyRow(int row) {
+        if (row >= 0) {
+            listAdapter.notifyItemChanged(row);
+        }
+    }
+
+    private void notifyRow(int row, Object payload) {
+        if (row >= 0) {
+            listAdapter.notifyItemChanged(row, payload);
+        }
     }
 
 
@@ -128,12 +155,24 @@ public class NekoGhostModeActivity extends BaseNekoSettingsActivity {
             NekoConfig.putBoolean("markReadAfterSend", NekoConfig.markReadAfterSend ^= true);
             ((TextCheckCell) view).setChecked(NekoConfig.markReadAfterSend);
             AyuGhostUtils.setAllowReadPacket(false, -1);
+        } else if (position == ghostPresetLightRow) {
+            applyGhostPreset(NekoConfig.GHOST_PRESET_LIGHT, R.string.GhostPresetLight);
+        } else if (position == ghostPresetSilentRow) {
+            applyGhostPreset(NekoConfig.GHOST_PRESET_SILENT, R.string.GhostPresetSilent);
+        } else if (position == ghostPresetFullRow) {
+            applyGhostPreset(NekoConfig.GHOST_PRESET_FULL, R.string.GhostPresetFull);
         } else if (position == showGhostToggleInDrawerRow) {
             NekoConfig.putBoolean("showGhostToggleInDrawer", NekoConfig.showGhostToggleInDrawer ^= true);
             ((TextCheckCell) view).setChecked(NekoConfig.showGhostToggleInDrawer);
 
             NotificationCenter.getInstance(UserConfig.selectedAccount).postNotificationName(NotificationCenter.mainUserInfoChanged);
         }
+    }
+
+    private void applyGhostPreset(int preset, int titleRes) {
+        NekoConfig.applyGhostPreset(preset);
+        updateGhostViews();
+        Toast.makeText(getParentActivity(), LocaleController.getString(R.string.GhostPresetApplied) + ": " + LocaleController.getString(titleRes), Toast.LENGTH_SHORT).show();
     }
 
     @Override
@@ -175,6 +214,24 @@ public class NekoGhostModeActivity extends BaseNekoSettingsActivity {
                     }
                     if (position == DrawerHeaderRow) {
                         headerCell.setText(LocaleController.getString(R.string.DrawerElements));
+                    }
+                    if (position == ghostPresetsHeaderRow) {
+                        headerCell.setText(LocaleController.getString(R.string.GhostPresets));
+                    }
+                    break;
+                case TYPE_SETTINGS:
+                    TextSettingsCell textSettingsCell = (TextSettingsCell) holder.itemView;
+                    if (position == ghostPresetLightRow) {
+                        textSettingsCell.setTextAndValue(LocaleController.getString(R.string.GhostPresetLight), LocaleController.getString(R.string.GhostPresetLightValue), divider);
+                    } else if (position == ghostPresetSilentRow) {
+                        textSettingsCell.setTextAndValue(LocaleController.getString(R.string.GhostPresetSilent), LocaleController.getString(R.string.GhostPresetSilentValue), divider);
+                    } else if (position == ghostPresetFullRow) {
+                        textSettingsCell.setTextAndValue(LocaleController.getString(R.string.GhostPresetFull), LocaleController.getString(R.string.GhostPresetFullValue), divider);
+                    }
+                    break;
+                case TYPE_INFO_PRIVACY:
+                    if (position == ghostPresetInfoRow) {
+                        ((TextInfoPrivacyCell) holder.itemView).setText(LocaleController.getString(R.string.GhostPresetInfo));
                     }
                     break;
                 case TYPE_CHECK:
@@ -222,11 +279,17 @@ public class NekoGhostModeActivity extends BaseNekoSettingsActivity {
             if (position == ghostDividerRow) {
                 return TYPE_SHADOW;
             }
-            if (position == GhostHeaderRow || position == DrawerHeaderRow) {
+            if (position == GhostHeaderRow || position == DrawerHeaderRow || position == ghostPresetsHeaderRow) {
                 return TYPE_HEADER;
             }
             if (position == GhostModeTitleRow) {
                 return TYPE_CHECK2;
+            }
+            if (position == ghostPresetLightRow || position == ghostPresetSilentRow || position == ghostPresetFullRow) {
+                return TYPE_SETTINGS;
+            }
+            if (position == ghostPresetInfoRow) {
+                return TYPE_INFO_PRIVACY;
             }
             if (position >= sendReadMessagePacketsRow && position <= sendOfflineAfterOnlineRow) {
                 return TYPE_CHECKBOX2;

@@ -202,6 +202,13 @@ public class NekoConfig {
     // priv branch changes
     public static ConfigItem localPremium = addConfig("localPremium", configTypeBool, true);
 
+    // Mahmad Paydar exclusive appearance & quick access
+    public static ConfigItem quickPanelActions = addConfig("MahmadQuickPanelActions", configTypeString, "antiDelete,ghost,themes,icons");
+    public static ConfigItem mahmadThemeBase = addConfig("MahmadThemeBase", configTypeInt, 0);
+    public static ConfigItem mahmadThemeAccent = addConfig("MahmadThemeAccent", configTypeInt, 0);
+    public static ConfigItem mahmadThemeGradient = addConfig("MahmadThemeGradient", configTypeBool, true);
+    public static ConfigItem mahmadPersianFont = addConfig("MahmadPersianFont", configTypeBool, false);
+
     public static ConfigItem localeToDBC = addConfig("LocaleToDBC", configTypeBool, false);
 
     static {
@@ -287,13 +294,11 @@ public class NekoConfig {
         }
     }
 
-    public static void setGhostMode(boolean enabled) {
-        sendReadMessagePackets   = !enabled;
-        sendOnlinePackets        = !enabled;
-        sendUploadProgress       = !enabled;
-        sendReadStoryPackets     = !enabled;
-        sendOfflineAfterOnline   = enabled;
+    public static final int GHOST_PRESET_LIGHT = 0;
+    public static final int GHOST_PRESET_SILENT = 1;
+    public static final int GHOST_PRESET_FULL = 2;
 
+    private static void saveGhostPreferences() {
         preferences.edit()
                 .putBoolean("sendReadMessagePackets", sendReadMessagePackets)
                 .putBoolean("sendOnlinePackets", sendOnlinePackets)
@@ -303,6 +308,34 @@ public class NekoConfig {
                 .apply();
     }
 
+    public static void setGhostMode(boolean enabled) {
+        sendReadMessagePackets   = !enabled;
+        sendOnlinePackets        = !enabled;
+        sendUploadProgress       = !enabled;
+        sendReadStoryPackets     = !enabled;
+        sendOfflineAfterOnline   = enabled;
+        saveGhostPreferences();
+    }
+
+    public static void applyGhostPreset(int preset) {
+        if (preset == GHOST_PRESET_FULL) {
+            setGhostMode(true);
+            return;
+        }
+        sendReadMessagePackets = false;
+        sendReadStoryPackets = false;
+        if (preset == GHOST_PRESET_SILENT) {
+            sendOnlinePackets = false;
+            sendUploadProgress = false;
+            sendOfflineAfterOnline = false;
+        } else {
+            sendOnlinePackets = true;
+            sendUploadProgress = true;
+            sendOfflineAfterOnline = false;
+        }
+        saveGhostPreferences();
+    }
+
     public static void putBoolean(String key, boolean value) {
         preferences.edit().putBoolean(key, value).apply();
     }
@@ -310,11 +343,12 @@ public class NekoConfig {
         setGhostMode(!isGhostModeActive());
     }
     public static boolean isGhostModeActive() {
+        // Story read receipts are private by default in Mahmad Paydar, so they
+        // must not make the whole ghost switch look active on their own.
         return !sendReadMessagePackets
-                && !sendOnlinePackets
-                && !sendUploadProgress
-                && !sendReadStoryPackets
-                && sendOfflineAfterOnline;
+                || !sendOnlinePackets
+                || !sendUploadProgress
+                || sendOfflineAfterOnline;
     }
 
     public static void checkMigrate(boolean force) {

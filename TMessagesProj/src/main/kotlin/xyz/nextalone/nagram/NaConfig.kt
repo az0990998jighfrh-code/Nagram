@@ -39,6 +39,18 @@ object NaConfig {
             ConfigItem.configTypeBool,
             true
         )
+    val keepDeletedMedia =
+        addConfig(
+            "KeepDeletedMedia",
+            ConfigItem.configTypeBool,
+            true
+        )
+    val keepDeletedStories =
+        addConfig(
+            "KeepDeletedStories",
+            ConfigItem.configTypeBool,
+            true
+        )
     val antiDeleteToast =
         addConfig(
             "AntiDeleteToast",

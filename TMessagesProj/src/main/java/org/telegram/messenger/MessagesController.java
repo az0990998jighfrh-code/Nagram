@@ -18268,9 +18268,59 @@ public class MessagesController extends BaseController implements NotificationCe
         });
     }
 
+    private void preserveDeletedMediaAsync(TLRPC.Message message) {
+        if (!NaConfig.INSTANCE.getKeepDeletedMedia().Bool()) {
+            return;
+        }
+        if (message == null || message.media == null || message.action != null) {
+            return;
+        }
+        final TLRPC.MessageMedia media = MessageObject.getMedia(message);
+        if (media == null || (media.photo == null && media.document == null)) {
+            return;
+        }
+        AndroidUtilities.runOnUIThread(() -> {
+            try {
+                MessageObject object = new MessageObject(currentAccount, message, false, false);
+                if (media.photo != null) {
+                    TLRPC.PhotoSize size = FileLoader.getClosestPhotoSizeWithSize(media.photo.sizes, AndroidUtilities.getPhotoSize());
+                    if (size != null) {
+                        FileLoader.getInstance(currentAccount).loadFile(
+                                ImageLocation.getForPhoto(size, media.photo),
+                                object, null, FileLoader.PRIORITY_NORMAL, 0);
+                    }
+                } else if (media.document != null) {
+                    FileLoader.getInstance(currentAccount).loadFile(
+                            media.document, object, FileLoader.PRIORITY_NORMAL, 0);
+                }
+            } catch (Throwable e) {
+                FileLog.e(e);
+            }
+        });
+    }
+
+    private void preserveDeletedChannelMedia(long dialogId, ArrayList<Integer> ids) {
+        if (ids == null || ids.isEmpty() || !NaConfig.INSTANCE.getKeepDeletedMedia().Bool()) {
+            return;
+        }
+        for (int i = 0; i < ids.size(); i++) {
+            getMessagesStorage().getMessageAsync(dialogId, ids.get(i), this::preserveDeletedMediaAsync);
+        }
+    }
+
+    private void preserveDeletedLoadedMedia(ArrayList<Integer> ids) {
+        if (ids == null || ids.isEmpty() || !NaConfig.INSTANCE.getKeepDeletedMedia().Bool()) {
+            return;
+        }
+        for (int i = 0; i < ids.size(); i++) {
+            getMessagesStorage().getMessageByIdAsync(ids.get(i), this::preserveDeletedMediaAsync);
+        }
+    }
+
     protected void deleteMessagesByPush(long dialogId, ArrayList<Integer> ids, long channelId) {
         if (NaConfig.INSTANCE.getKeepDeletedMessages().Bool()) {
             notifyAntiDeleteKept();
+            preserveDeletedChannelMedia(dialogId, ids);
             return;
         }
         getMessagesStorage().getStorageQueue().postRunnable(() -> {
@@ -19545,6 +19595,7 @@ public class MessagesController extends BaseController implements NotificationCe
                     arrayList.addAll(update.messages);
                 } else {
                     notifyAntiDeleteKept();
+                    preserveDeletedLoadedMedia(update.messages);
                 }
             } else if (baseUpdate instanceof TL_update.TL_updateDeleteQuickReplyMessages) {
                 TL_update.TL_updateDeleteQuickReplyMessages update = (TL_update.TL_updateDeleteQuickReplyMessages) baseUpdate;
@@ -20079,6 +20130,7 @@ public class MessagesController extends BaseController implements NotificationCe
                     arrayList.addAll(update.messages);
                 } else {
                     notifyAntiDeleteKept();
+                    preserveDeletedChannelMedia(-update.channel_id, update.messages);
                 }
             } else if (baseUpdate instanceof TL_update.TL_updateChannel) {
                 if (BuildVars.LOGS_ENABLED) {
