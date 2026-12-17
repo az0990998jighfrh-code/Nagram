@@ -4,6 +4,7 @@ import android.app.Activity;
 import android.content.Context;
 import android.content.SharedPreferences;
 import android.view.View;
+import android.widget.LinearLayout;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
@@ -347,9 +348,22 @@ public class NekoSettingsActivity extends BaseNekoSettingsActivity {
                 }
             }
         }
+        LinearLayout choices = new LinearLayout(parentActivity);
+        choices.setOrientation(LinearLayout.VERTICAL);
+        for (int i = 0; i < ids.length; i++) {
+            final int index = i;
+            CheckBoxCell cell = new CheckBoxCell(parentActivity, CheckBoxCell.TYPE_CHECK_BOX_DEFAULT);
+            cell.setText(labels[i], "", checked[i], i < ids.length - 1);
+            cell.setOnClickListener(v -> {
+                checked[index] = !checked[index];
+                cell.setChecked(checked[index], true);
+            });
+            choices.addView(cell, new LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT));
+        }
         AlertDialog.Builder builder = new AlertDialog.Builder(parentActivity);
         builder.setTitle(LocaleController.getString(R.string.QuickCustomizeTitle));
-        builder.setMultiChoiceItems(labels, checked, (dialog, which, isChecked) -> checked[which] = isChecked);
+        builder.setView(choices);
         builder.setPositiveButton(LocaleController.getString(R.string.Save), (dialog, which) -> {
             StringBuilder result = new StringBuilder();
             for (int i = 0; i < ids.length; i++) {

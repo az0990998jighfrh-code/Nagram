@@ -85,12 +85,10 @@ public class MahmadThemeBuilderActivity extends BaseNekoSettingsActivity {
                 LocaleController.getString(R.string.MahmadThemeBaseLight),
                 LocaleController.getString(R.string.MahmadThemeBaseDark)
         };
-        int checked = NekoConfig.mahmadThemeBase.Int() == MahmadThemeHelper.BASE_DARK ? 1 : 0;
         AlertDialog.Builder builder = new AlertDialog.Builder(parent);
         builder.setTitle(LocaleController.getString(R.string.MahmadThemeBase));
-        builder.setSingleChoiceItems(items, checked, (dialog, which) -> {
+        builder.setItems(items, (dialog, which) -> {
             NekoConfig.mahmadThemeBase.setConfigInt(which == 1 ? MahmadThemeHelper.BASE_DARK : MahmadThemeHelper.BASE_LIGHT);
-            dialog.dismiss();
             refreshRows();
             applyThemeAndNotify();
         });
@@ -107,9 +105,8 @@ public class MahmadThemeBuilderActivity extends BaseNekoSettingsActivity {
         }
         AlertDialog.Builder builder = new AlertDialog.Builder(parent);
         builder.setTitle(LocaleController.getString(R.string.MahmadThemeAccent));
-        builder.setSingleChoiceItems(items, NekoConfig.mahmadThemeAccent.Int(), (dialog, which) -> {
+        builder.setItems(items, (dialog, which) -> {
             NekoConfig.mahmadThemeAccent.setConfigInt(which);
-            dialog.dismiss();
             refreshRows();
             applyThemeAndNotify();
         });
