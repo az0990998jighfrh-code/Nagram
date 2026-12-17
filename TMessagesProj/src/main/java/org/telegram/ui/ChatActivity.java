@@ -23902,6 +23902,9 @@ public class ChatActivity extends BaseFragment implements
             }
         } else if (id == NotificationCenter.updateInterfaces) {
             int updateMask = (Integer) args[0];
+            if ((updateMask & MessagesController.UPDATE_MASK_READ_DIALOG_MESSAGE) != 0 && actionBar != null) {
+                actionBar.unreadBadgeSetCount(getMessagesStorage().getMainUnreadCount());
+            }
             if ((updateMask & MessagesController.UPDATE_MASK_NAME) != 0 || (updateMask & MessagesController.UPDATE_MASK_CHAT_NAME) != 0 || (updateMask & MessagesController.UPDATE_MASK_EMOJI_STATUS) != 0) {
                 if (currentChat != null) {
                     TLRPC.Chat chat = getMessagesController().getChat(currentChat.id);
@@ -26270,10 +26273,10 @@ public class ChatActivity extends BaseFragment implements
                 if (avatarContainer != null) {
                     avatarContainer.updateSubtitle();
                 }
-            } else if (id == NotificationCenter.dialogsUnreadCounterChanged) {
-                if (actionBar != null) { // NekoX
-                    actionBar.unreadBadgeSetCount(getMessagesStorage().getMainUnreadCount());
-                }
+            }
+        } else if (id == NotificationCenter.dialogsUnreadCounterChanged) {
+            if (actionBar != null) { // NekoX
+                actionBar.unreadBadgeSetCount(getMessagesStorage().getMainUnreadCount());
             }
         } else if (id == NotificationCenter.dialogTranslate) {
             final long dialogId = (long) args[0];
@@ -32090,6 +32093,10 @@ public class ChatActivity extends BaseFragment implements
 
         if (starReactionsOverlay != null) {
             starReactionsOverlay.bringToFront();
+        }
+
+        if (actionBar != null) {
+            actionBar.unreadBadgeSetCount(getMessagesStorage().getMainUnreadCount());
         }
     }
 

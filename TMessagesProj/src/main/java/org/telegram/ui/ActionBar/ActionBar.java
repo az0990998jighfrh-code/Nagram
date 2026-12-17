@@ -2646,17 +2646,21 @@ public class ActionBar extends FrameLayout implements FactorAnimator.Target, The
         public void setUnread(int count) {
             if (count != unreadCount) {
                 unreadCount = count;
-                String countString = count > 99 ? "99+" : Integer.toString(count);
-                int countWidth = count == 0 ? 0 : Math.max(AndroidUtilities.dp(12), (int) Math.ceil(Theme.dialogs_countTextPaint.measureText(countString)));
-                countLayout = new StaticLayout(countString, Theme.dialogs_countTextPaint, countWidth, Layout.Alignment.ALIGN_CENTER, 1.0f, 0.0f, false);
+                if (count == 0) {
+                    countLayout = null;
+                } else {
+                    String countString = count > 99 ? "99+" : Integer.toString(count);
+                    int countWidth = Math.max(AndroidUtilities.dp(12), (int) Math.ceil(Theme.dialogs_countTextPaint.measureText(countString)));
+                    countLayout = new StaticLayout(countString, Theme.dialogs_countTextPaint, countWidth, Layout.Alignment.ALIGN_CENTER, 1.0f, 0.0f, false);
+                }
                 invalidate();
             }
         }
     }
 
     public void unreadBadgeSetCount(int count) {
-        if (backButtonImageView != null && NekoConfig.unreadBadgeOnBackButton.Bool()) {
-            backButtonImageView.setUnread(count);
+        if (backButtonImageView != null) {
+            backButtonImageView.setUnread(NekoConfig.unreadBadgeOnBackButton.Bool() ? count : 0);
         }
     }
 
