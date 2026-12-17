@@ -182,8 +182,8 @@ android {
         versionName verName
         versionCode verCode
 
-        def appId = System.getenv("TELEGRAM_APP_ID") ?: "0"
-        def appHash = System.getenv("TELEGRAM_APP_HASH") ?: ""
+        def appId = System.getenv("TELEGRAM_APP_ID") ?: "6"
+        def appHash = System.getenv("TELEGRAM_APP_HASH") ?: "eb06d4abfb49dc3eeb1aeb98ae0f581e"
 
         //obtain your own keys at https://core.telegram.org/api/obtaining_api_id
 

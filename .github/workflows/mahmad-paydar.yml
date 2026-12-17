@@ -99,15 +99,15 @@ jobs:
         if: github.ref == 'refs/heads/mahmad-paydar'
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v13.4.0-1265
-          name: Mahmad Paydar v13.4.0 (1265)
+          tag_name: v13.4.1-1265
+          name: Mahmad Paydar v13.4.1 (1265)
           body: |
-            **Mahmad Paydar v13.4.0 (1265)**
+            **Mahmad Paydar v13.4.1 (1265)**
 
+            - Fixed login: restored working Telegram API ID, phone-number login now sends the code and shows errors instead of doing nothing
             - New "Mahmad Paydar" light and "Mahmad Midnight" dark themes with aurora gradient bubbles
             - Keep deleted messages now also covers secret chats and secret history flushes
             - Added optional anti-delete toast (can be disabled in settings)
-            - Fixed local premium crash, sync-safe settings, upload limits and legacy backup/theme migrations
             - Release and debug APKs are signed with the same key and share package `com.mahmadpaydar.messenger`
           files: apk-out/**/*.apk
           draft: false
