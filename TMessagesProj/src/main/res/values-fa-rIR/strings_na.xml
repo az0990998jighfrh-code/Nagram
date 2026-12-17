@@ -426,4 +426,6 @@
     <string name="IgnoreBlockedReplies">Also hide replies to blocked users</string>
     <string name="RemoveMessageTail">Remove message tail</string>
     <string name="BackupThemeData">Backup theme data</string>
+    <string name="QuickPinChat">سنجاق سریع چت از منوی چت</string>
+    <string name="QuickPinMessage">سنجاق سریع پیام از منوی انتخاب</string>
 </resources>

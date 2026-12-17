@@ -427,4 +427,6 @@
     <string name="IgnoreBlockedReplies">Also hide replies to blocked users</string>
     <string name="RemoveMessageTail">Remove message tail</string>
     <string name="BackupThemeData">Backup theme data</string>
+    <string name="QuickPinChat">Quick pin chat from chat menu</string>
+    <string name="QuickPinMessage">Quick pin message from selection menu</string>
 </resources>

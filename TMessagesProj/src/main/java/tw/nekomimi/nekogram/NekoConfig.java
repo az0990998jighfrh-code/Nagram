@@ -76,10 +76,10 @@ public class NekoConfig {
     public static ConfigItem showAdminActions = addConfig("showAdminActions", configTypeBool, true);
     public static ConfigItem showChangePermissions = addConfig("showChangePermissions", configTypeBool, true);
     public static ConfigItem showDeleteDownloadedFile = addConfig("showDeleteDownloadedFile", configTypeBool, true);
-    public static ConfigItem showMessageDetails = addConfig("showMessageDetails", configTypeBool, false);
+    public static ConfigItem showMessageDetails = addConfig("showMessageDetails", configTypeBool, true);
     public static ConfigItem showTranslate = addConfig("showTranslate", configTypeBool, true);
     public static ConfigItem showRepeat = addConfig("showRepeat", configTypeBool, false);
-    public static ConfigItem showShareMessages = addConfig("showShareMessages", configTypeBool, false);
+    public static ConfigItem showShareMessages = addConfig("showShareMessages", configTypeBool, true);
     public static ConfigItem showMessageHide = addConfig("showMessageHide", configTypeBool, false);
 
     public static ConfigItem eventType = addConfig("eventType", configTypeInt, 0);
@@ -153,7 +153,7 @@ public class NekoConfig {
 
     public static ConfigItem proxyAutoSwitch = addConfig("ProxyAutoSwitch", configTypeBool, false);
 
-    public static ConfigItem usePersianCalendar = addConfig("UsePersiancalendar", configTypeBool, false);
+    public static ConfigItem usePersianCalendar = addConfig("UsePersiancalendar", configTypeBool, true);
     public static ConfigItem displayPersianCalendarByLatin = addConfig("DisplayPersianCalendarByLatin", configTypeBool, false);
     public static ConfigItem openPGPApp = addConfig("OpenPGPApp", configTypeString, "");
     public static ConfigItem openPGPKeyId = addConfig("OpenPGPKey", configTypeLong, 0L);

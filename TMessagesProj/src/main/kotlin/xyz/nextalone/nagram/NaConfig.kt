@@ -147,6 +147,18 @@ object NaConfig {
             ConfigItem.configTypeBool,
             true
         )
+    val quickPinChat =
+        addConfig(
+            "QuickPinChat",
+            ConfigItem.configTypeBool,
+            true
+        )
+    val quickPinMessage =
+        addConfig(
+            "QuickPinMessage",
+            ConfigItem.configTypeBool,
+            true
+        )
     val showRepeatAsCopy =
         addConfig(
             "RepeatAsCopy",
@@ -346,7 +358,7 @@ object NaConfig {
         addConfig(
             "ShowEditedIcon",
             ConfigItem.configTypeBool,
-            false
+            true
         )
     val disableProxyWhenVpnEnabled =
         addConfig(
@@ -382,7 +394,7 @@ object NaConfig {
         addConfig(
             "SetReminder",
             ConfigItem.configTypeBool,
-            false
+            true
         )
     val showOnlineStatus =
         addConfig(
@@ -970,7 +982,7 @@ object NaConfig {
         addConfig(
             "ColoredAdminTitle",
             ConfigItem.configTypeBool,
-            false
+            true
         )
     val playerDecoder =
         addConfig(
@@ -994,7 +1006,7 @@ object NaConfig {
         addConfig(
             "ShowVoteCountBeforeVote",
             ConfigItem.configTypeBool,
-            false
+            true
         )
     val hideInstantCamera =
         addConfig(

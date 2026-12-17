@@ -99,18 +99,18 @@ jobs:
         if: github.ref == 'refs/heads/mahmad-paydar'
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v13.5.0-1265
-          name: Mahmad Paydar v13.5.0 (1265)
+          tag_name: v13.6.0-1265
+          name: Mahmad Paydar v13.6.0 (1265)
           body: |
-            **Mahmad Paydar v13.5.0 (1265)**
+            **Mahmad Paydar v13.6.0 (1265)**
 
-            - Two new themes: "Mahmad Rose" (light) and "Mahmad Nebula" (dark)
-            - Anti-delete toast now also works when secret chats delete messages/flush history and when channel history is cleared
-            - Fixed login: restored working Telegram API ID, phone-number login now sends the code and shows errors instead of doing nothing
-            - New "Mahmad Paydar" light and "Mahmad Midnight" dark themes with aurora gradient bubbles
-            - Keep deleted messages now also covers secret chats and secret history flushes
-            - Added optional anti-delete toast (can be disabled in settings)
-            - Release and debug APKs are signed with the same key and share package `com.mahmadpaydar.messenger`
+            - Quick pin: pin/unpin the current chat right from the chat menu (synced across devices)
+            - Quick pin: pin a message directly from selection menu with undo-friendly bulletin, no extra dialog
+            - New "Quick pin chat" and "Quick pin message" toggles in Nagram settings (enabled by default)
+            - Enabled useful options by default: edited icon, colored admin titles, poll counts before voting, message details, share messages, reminders, Persian calendar
+            - Two themes from v13.5.0 included: Mahmad Rose and Mahmad Nebula
+            - Anti-delete toast for secret chats and channel history clears, plus working phone login fix
+            - Same package `com.mahmadpaydar.messenger`, same signing key, update in place without losing chats
           files: apk-out/**/*.apk
           draft: false
           prerelease: false

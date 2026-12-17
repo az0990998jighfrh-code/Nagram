@@ -123,6 +123,8 @@ public class NekoChatSettingsActivity extends BaseNekoXSettingsActivity implemen
         if (getParentActivity() == null) return;
         showMessageMenuAlert();
     }));
+    private final AbstractConfigCell quickPinChatRow = cellGroup.appendCell(new ConfigCellTextCheck(NaConfig.INSTANCE.getQuickPinChat()));
+    private final AbstractConfigCell quickPinMessageRow = cellGroup.appendCell(new ConfigCellTextCheck(NaConfig.INSTANCE.getQuickPinMessage()));
     private final AbstractConfigCell defaultDeleteMenuRow = cellGroup.appendCell(new ConfigCellSelectBox("DefaultDeleteMenu", null, null, () -> {
         if (getParentActivity() == null) return;
         showDialog(showConfigMenuAlert(getParentActivity(), NaConfig.INSTANCE.getDefaultDeleteMenu().getKey(), new ArrayList<>() {{

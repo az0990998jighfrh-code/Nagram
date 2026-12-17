@@ -462,6 +462,7 @@ public class ChatActivity extends BaseFragment implements
     private final static int nkheaderbtn_to_the_message = 2034;
     private final static int nkheaderbtn_hide_title = 2029;
     private final static int nkheaderbtn_reload_messages = 2035;
+    private final static int nkheaderbtn_pin_chat = 2036;
 
     // shared with actionbar
     public final static int nkbtn_translate = 2008;
@@ -477,6 +478,7 @@ public class ChatActivity extends BaseFragment implements
     public final static int nkbtn_repeat = 2015;
     public final static int nkbtn_stickerdl = 2016;
     private final static int nkbtn_unpin = 2017;
+    private final static int nkbtn_pin = 2037;
     private final static int nkbtn_view_in_chat = 2018;
     public final static int nkbtn_editAdmin = 2019;
     public final static int nkbtn_editPermission = 2020;
@@ -578,6 +580,7 @@ public class ChatActivity extends BaseFragment implements
     private ActionBarMenuItem.Item toTheMessage;
     private ActionBarMenuItem.Item hideTitleItem;
     private ActionBarMenuItem.Item reloadMessagesItem;
+    private ActionBarMenuItem.Item pinChatItem;
     private ClippingImageView animatingImageView;
     private ThanosEffect chatListThanosEffect;
     private ChatListViewPaddingsAnimator chatListViewPaddingsAnimator;
@@ -4697,6 +4700,7 @@ public class ChatActivity extends BaseFragment implements
                 @Override
                 public void onShowSubMenu() {
                     updateScrimSourceBitmap();
+                    updatePinChatMenuItem();
                 }
 
                 @Override
@@ -4789,6 +4793,10 @@ public class ChatActivity extends BaseFragment implements
                     }
                 });
                 muteItemGap = headerItem.lazilyAddColoredGap();
+            }
+            if (chatMode == 0 && dialog_id != 0 && !isReport()) {
+                pinChatItem = headerItem.lazilyAddSubItem(nkheaderbtn_pin_chat, R.drawable.msg_pin, LocaleController.getString(R.string.PinToTop));
+                updatePinChatMenuItem();
             }
             if (currentChat != null) {
                 headerItem.lazilyAddSubItem(open_direct, R.drawable.msg_markunread, getString(R.string.ChannelOpenDirect));
@@ -11418,6 +11426,7 @@ public class ChatActivity extends BaseFragment implements
             actionModeOtherItem.addSubItem(save_to, R.drawable.msg_download, LocaleController.getString("SaveToMusic", R.string.SaveToMusic));
         }
 
+        actionModeOtherItem.addSubItem(nkbtn_pin, R.drawable.msg_pin, LocaleController.getString(R.string.PinMessage));
         actionModeOtherItem.addSubItem(nkbtn_translate, R.drawable.ic_translate, LocaleController.getString("Translate", R.string.Translate));
         if (NekoConfig.showShareMessages.Bool())
             actionModeOtherItem.addSubItem(nkbtn_sharemessage, R.drawable.msg_shareout, LocaleController.getString("ShareMessages", R.string.ShareMessages));
@@ -18263,6 +18272,20 @@ public class ChatActivity extends BaseFragment implements
             menuFactory, menuSource, menuColors, blurredBackgroundColorProvider, themeDelegate);
     }
 
+    private void updatePinChatMenuItem() {
+        if (pinChatItem == null) {
+            return;
+        }
+        TLRPC.Dialog dialog = getMessagesController().dialogs_dict.get(dialog_id);
+        if (!NaConfig.INSTANCE.getQuickPinChat().Bool() || dialog == null) {
+            pinChatItem.setVisibility(View.GONE);
+            return;
+        }
+        pinChatItem.setVisibility(View.VISIBLE);
+        pinChatItem.setText(LocaleController.getString(dialog.pinned ? R.string.UnpinFromTop : R.string.PinToTop));
+        pinChatItem.setIcon(dialog.pinned ? R.drawable.msg_unpin : R.drawable.msg_pin);
+    }
+
     private void toggleMute(boolean instant) {
         boolean muted = getMessagesController().isDialogMuted(dialog_id, getTopicId());
         if (!muted) {
@@ -21131,18 +21154,34 @@ public class ChatActivity extends BaseFragment implements
                 } else if (currentEncryptedChat == null && userInfo != null) {
                     allowPin = userInfo.can_pin_message;
                 }
+                boolean showPin = false;
+                boolean showUnpin = false;
                 if (allowPin) {
-                    allowPin = false;
                     ArrayList<MessageObject> selected = getSelectedMessages1();
                     for (MessageObject selectedMessage : selected) {
                         if (selectedMessage.messageOwner.pinned) {
-                            allowPin = true;
+                            showUnpin = true;
                             break;
+                        }
+                    }
+                    if (selected.size() == 1 && NaConfig.INSTANCE.getQuickPinMessage().Bool()
+                            && chatMode != MODE_SAVED && chatMode != MODE_SCHEDULED
+                            && !isQuickRepliesOrWelcomeMessagesMode() && !isReport()) {
+                        MessageObject selectedMessage = selected.get(0);
+                        if (!selectedMessage.messageOwner.pinned
+                                && selectedMessage.getId() > 0
+                                && (selectedMessage.messageOwner.action == null || selectedMessage.messageOwner.action instanceof TLRPC.TL_messageActionEmpty)
+                                && !selectedMessage.isExpiredStory()
+                                && !selectedMessage.isEphemeral()
+                                && selectedMessage.type != MessageObject.TYPE_STORY_MENTION
+                                && !pinnedMessageObjects.containsKey(selectedMessage.getId())) {
+                            showPin = true;
                         }
                     }
                 }
                 if (actionModeOtherItem != null) {
-                    actionModeOtherItem.setSubItemVisibility(nkbtn_unpin, allowPin);
+                    actionModeOtherItem.setSubItemVisibility(nkbtn_unpin, showUnpin);
+                    actionModeOtherItem.setSubItemVisibility(nkbtn_pin, showPin);
                 }
 
                 if (shareItem != null) {
@@ -35407,6 +35446,19 @@ public class ChatActivity extends BaseFragment implements
         return str;
     }
 
+    private void pinMessageQuick(int mid) {
+        if (mid <= 0 || (currentChat == null && currentUser == null)) {
+            return;
+        }
+        boolean isChannel = currentChat != null && ChatObject.isChannel(currentChat) && !currentChat.megagroup;
+        boolean oneSide = currentChat == null;
+        boolean notify = currentChat != null && !isChannel;
+        getMessagesController().pinMessage(currentChat, currentUser, mid, false, oneSide, notify);
+        if (BulletinFactory.canShowBulletin(this)) {
+            BulletinFactory.createPinMessageBulletin(this, themeDelegate).show();
+        }
+    }
+
     private void unpinMessage(MessageObject messageObject) {
         if (messageObject == null) {
             return;
@@ -46861,6 +46913,16 @@ public class ChatActivity extends BaseFragment implements
                     unpinMessage(selectedMessage);
                 }
             }
+        } else if (id == nkbtn_pin) {
+            ArrayList<MessageObject> selectedForPin = getSelectedMessages1();
+            MessageObject target = selectedForPin.isEmpty() ? null : selectedForPin.get(0);
+            if (target != null && selectedObjectGroup != null && !selectedObjectGroup.messages.isEmpty() && selectedObjectGroup.messages.contains(target)) {
+                target = selectedObjectGroup.messages.get(0);
+            }
+            getSelectedMessages();
+            if (target != null) {
+                pinMessageQuick(target.getId());
+            }
         } else if (id == nkbtn_savemessage) {
             ArrayList<MessageObject> messages = getSelectedMessages();
             forwardMessages(messages, false, true, 0, UserConfig.getInstance(currentAccount).getClientUserId(), 0, 0, null);
@@ -46980,6 +47042,17 @@ public class ChatActivity extends BaseFragment implements
             showDialog(builder.create());
         } else if (id == nkheaderbtn_share_key) {
             selectAndShareMyKey(new Intent());
+        } else if (id == nkheaderbtn_pin_chat) {
+            TLRPC.Dialog dialog = getMessagesController().dialogs_dict.get(dialog_id);
+            if (dialog != null) {
+                boolean pin = !dialog.pinned;
+                int folderId = dialog.folder_id;
+                getMessagesController().pinDialog(dialog_id, pin, null, -1);
+                getMessagesController().reorderPinnedDialogs(folderId, null, 0);
+                if (BulletinFactory.canShowBulletin(ChatActivity.this)) {
+                    BulletinFactory.of(ChatActivity.this).createSimpleBulletin(pin ? R.drawable.msg_pin : R.drawable.msg_unpin, LocaleController.getString(pin ? R.string.PinToTop : R.string.UnpinFromTop)).show();
+                }
+            }
         } else if (id == nkheaderbtn_show_pinned) {
             SharedPreferences preferences = MessagesController.getNotificationsSettings(currentAccount);
             preferences.edit().remove("pin_" + dialog_id).apply();
